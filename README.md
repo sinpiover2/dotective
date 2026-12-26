@@ -1,2 +1,50 @@
-# dotective
-Find the story in the data: a free data and chance workspace for classrooms that runs in the browser. Inspired by TinkerPlots.
+# Dotective
+
+*Find the story in the data.*
+
+A TinkerPlots-style data and chance workspace that runs in Chrome. It is plain HTML, CSS and JavaScript: no server, no accounts, no build step.
+
+Open it: https://sinpiover2.github.io/dotective/
+
+*Dot* + *detective*: every dot is a clue, and a hunch has to be backed up with evidence. Until December 2026 this project was called Data Bench. Files and lesson links made with that name still work.
+
+## With gratitude to TinkerPlots
+The heart of this tool comes from [TinkerPlots](https://www.tinkerplots.com), created by Clifford Konold and Craig D. Miller at the University of Massachusetts Amherst with support from the National Science Foundation. Separating, ordering and stacking icons until a graph appears, the hat plot, the color gradients and the sampler are their ideas, grounded in their research on how young people reason about data.
+
+If your school has Macs or Windows computers, please consider the original. It does more, and buying it supports the people who keep it going.
+
+Dotective was written independently for Chromebook classrooms. It is not affiliated with or endorsed by TinkerPlots or its publisher, Learn Troop, and contains none of their code or artwork.
+
+## Put it on a website
+Upload everything in this folder, keeping the names, to any web host. The address of `index.html` is the address of the app. It must be `https://` for offline use to work.
+
+**GitHub Pages:** make a public repository, upload these files, then choose Settings > Pages > Deploy from a branch > main > / (root) > Save. The site appears at `https://YOURNAME.github.io/REPOSITORY/`.
+
+## Give students a ready-made lesson
+1. Set up the desk the way you want students to find it, then press Save.
+2. Upload the saved `.json` file (or any `.csv`) to the `lessons` folder.
+3. Share the link: `https://YOUR-SITE/?open=lessons/your-file.json`
+
+Try it: `?open=lessons/example-class.csv`. The built-in samples have links too: `?sample=penguins`, `faithful`, `classd`, `dice`, `cats`.
+
+## Where student work lives
+Wherever the student chooses. The first **Save** asks for a name, then opens Chrome's own "choose where to save" window. On a Chromebook that window can include Google Drive. After that, **Save** (or Ctrl+S) updates the same file. **File > Save a copy** picks a new place, and **File > Open** brings work back.
+
+If the browser or the school does not allow choosing a place, the file goes to Downloads instead.
+
+Dotective also keeps a backup in that browser for each lesson link. When a student comes back to a link, it asks whether to continue or start over. A shared or wiped Chromebook will not keep this backup, so students should still press Save.
+
+Student work and data go only where the student saves them. The page does fetch its font from jsDelivr, a public file host; if a school filter blocks that, the app uses the Chromebook's own font and works the same.
+
+## Animation
+Motion is part of the lesson. On the slower speeds the sampler shows each choice being made: the balls tumble, the spinner spins, the value rises into its heading, and the finished case joins the table and the plot. Move the speed slider at any time, even during a run. Press Esc to stop.
+
+For slow-motion plots, choose Options > Slow-motion animation on any plot. If a Chromebook is set to reduce motion (an accessibility setting), Dotective shows results without the movement.
+
+## Hidden devices and the lock
+Hide a sampler's devices, then lock it with a password, and students can run it without seeing inside. The lock stops ordinary clicking. It is not real security: someone who opens the saved file in a text editor could still read the contents. There is no way to recover a forgotten password, so keep an unlocked copy.
+
+## Files
+`core.js` data, statistics, formulas · `plot.js` plots · `sampler.js` chance devices · `app.js` windows, toolbars, files · `data.js` sample data · `sw.js` offline copy. When you change a file, raise the number in `CACHE` in `sw.js`.
+
+Sample data: Palmer Penguins (Horst, Hill and Gorman, 2020, CC0) and R's Old Faithful data. The class data are made up. The Schibsted Grotesk font has its own license, in FONT-LICENSE.txt.
