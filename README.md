@@ -6,6 +6,8 @@ A TinkerPlots-style data and chance workspace that runs in Chrome. It is plain H
 
 Open it: https://sinpiover2.github.io/dotective/
 
+Videos for students: https://sinpiover2.github.io/dotective/videos/
+
 *Dot* + *detective*: every dot is a clue, and a hunch has to be backed up with evidence. Until December 2026 this project was called Data Bench. Files and lesson links made with that name still work.
 
 ## With gratitude to TinkerPlots
@@ -48,3 +50,9 @@ Hide a sampler's devices, then lock it with a password, and students can run it 
 `core.js` data, statistics, formulas · `plot.js` plots · `sampler.js` chance devices · `app.js` windows, toolbars, files · `data.js` sample data · `sw.js` offline copy. When you change a file, raise the number in `CACHE` in `sw.js`.
 
 Sample data: Palmer Penguins (Horst, Hill and Gorman, 2020, CC0) and R's Old Faithful data. The class data are made up. The Schibsted Grotesk font has its own license, in FONT-LICENSE.txt.
+
+## Data used in the videos
+
+- `lessons/twenty-moons.csv`: NASA/JPL Solar System Dynamics, https://ssd.jpl.nasa.gov/sats/phys_par/
+- `lessons/bison-herd.csv`: J. Blair, Konza Prairie bison herd information, Konza Prairie LTER, Environmental Data Initiative, https://doi.org/10.6073/pasta/9c641b35695abc5889edd64c3950517f
+- `lessons/fiddler-crabs.csv`: D. Johnson, 2019, Fiddler crab body size in salt marshes from Florida to Massachusetts, Environmental Data Initiative, https://doi.org/10.6073/pasta/4c27d2e778d3325d3830a5142e3839bb
