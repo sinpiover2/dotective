@@ -8,6 +8,8 @@ Open it: https://sinpiover2.github.io/dotective/
 
 Videos for students: https://sinpiover2.github.io/dotective/videos/
 
+Project status, decisions and log: [PROJECT.md](PROJECT.md)
+
 *Dot* + *detective*: every dot is a clue, and a hunch has to be backed up with evidence. Until December 2026 this project was called Data Bench. Files and lesson links made with that name still work.
 
 ## With gratitude to TinkerPlots
