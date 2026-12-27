@@ -39,7 +39,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 ## Log
 
 **December 27, 2026**
-- Made the side of a plot easier to hit: an attribute dropped within about 140 pixels of the side axis now goes there (it was about 35), so it no longer replaces the bottom attribute by surprise.
+- Made the side of a plot easier to hit: an attribute dropped within 70 pixels of the side axis now goes there (it was 34), so it no longer replaces the bottom attribute by surprise.
 - The next-card arrow now goes from the last card back to the first. It used to add a blank case. To add one, use Options > New case on the cards.
 - All 34 app checks and 27 saving checks passed, along with 14 new checks of these two changes.
 
