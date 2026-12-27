@@ -28,6 +28,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Name an idea after students have seen it.** In "Is this coin fair?", the word *distribution* arrives only once the shape has built up.
 - **Don't give the answer away in the question.** The coin replaced a guessed quiz, because "he guessed" already tells students it was luck.
 - **Only data that is free to share** goes in this repository.
+- **Teachers set the starting tools, students can add more.** Hiding a tool keeps the screen simple; it is not a lock.
 - **No accounts, no student information.** Students save their own files where they choose.
 
 ## Changing things
@@ -39,6 +40,9 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 ## Log
 
 **December 27, 2026**
+- Put the tools in named groups that can be shown or hidden with More tools, which opens beside the desk and does not cover it. In a small window it opens above the desk.
+- A teacher can choose the starting tools and copy a student link that opens with them. Students can still turn on others. Saved files keep the choice too.
+- Added a Full screen button.
 - Made the side of a plot easier to hit: an attribute dropped within 70 pixels of the side axis now goes there (it was 34), so it no longer replaces the bottom attribute by surprise.
 - The next-card arrow now goes from the last card back to the first. It used to add a blank case. To add one, use Options > New case on the cards.
 - All 34 app checks and 27 saving checks passed, along with 14 new checks of these two changes.
