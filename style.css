@@ -66,3 +66,12 @@ body.above{display:flex;flex-direction:column}.above>#desk{flex:1 1 0}.above>#to
 @media(max-width:1365px){#tools{gap:0 2px;padding:3px 3px 2px}.grp{padding:0 2px}.tg{padding:0 1px}#shelf{padding:3px 3px 2px}#shelf button{padding:3px 3px 0}#more{margin:0 4px 0 2px}}
 @media(max-width:1199px){#strip{flex-wrap:wrap}#shelf{flex:1 1 0;border:0;overflow-x:auto}#tools{flex:1 0 100%;order:1}#tools.few{flex:1 1 0;order:0}}
 @media(max-width:759px){#top>div{flex-wrap:wrap}#tools.few{flex:1 0 100%;order:1}}
+
+/* guided tutorials */
+body.touring{grid-template-rows:auto auto auto minmax(0,1fr)}
+#tour{display:flex;flex:none;align-items:center;gap:6px 16px;padding:7px 12px;background:var(--bg);border-bottom:1px solid var(--ink)}.above>#tour{order:-2}
+#tour .say{flex:1;display:grid;grid-template-columns:auto 1fr;gap:1px 14px;align-items:baseline;min-height:44px}#tour small{white-space:nowrap}#tours{font-size:17px;line-height:1.3;outline:0}#tourm{grid-column:2;min-height:1.35em;color:var(--mute)}#tourm.yes{color:var(--ink)}
+#tour .btns{flex-wrap:nowrap;justify-content:flex-end}#tour .btns button{min-height:36px;padding:0 13px}#tour .btns:not(.quiet){min-width:210px}#tour .quiet button{border-color:transparent;padding:0 8px}#tournext{font-weight:700;min-width:96px}
+.tourring{position:fixed;z-index:99997;pointer-events:none;border:3px solid light-dark(#2f6fd0,#7db0ff);border-radius:8px}
+.tourghost{position:fixed;left:0;top:0;z-index:99998;pointer-events:none;background:light-dark(#2f6fd0,#7db0ff);color:var(--bg);font-weight:700;padding:4px 9px;border-radius:4px}.tourghost.dot{width:18px;height:18px;padding:0;border-radius:50%}
+@media(max-width:759px){#tour{flex-wrap:wrap;position:sticky;top:0;z-index:60}#tour .say{flex:1 0 100%}#tour .btns:not(.quiet){min-width:0}#tour .quiet{margin-left:auto}}
