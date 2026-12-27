@@ -165,8 +165,9 @@ function plotView(o,body){fixPlot(o);
   if(drop)for(const z of['x','y']){const r=zone(z);cx.strokeStyle=K.ink;cx.lineWidth=drop==z?4:1;cx.strokeRect(...r)}}
  const d1=()=>(L.prim=='x'?L.X:L.Y).d+1,band=g=>L.prim=='y'||(!L.prim&&!L.both&&L.Y.t=='line')?[L.P.l,g.v-17,L.P.w,34]:L.both||L.prim!='x'?[g.u-32,g.v-32,64,64]:[g.u-17,L.P.t,34,L.P.h];
  const binAt=(x,y)=>{const{P,cw,ch,X,Y,cl,ct}=L,h=g.ax=='x',i=h?L.colAt(x):L.rowAt(y),f=h?(x-cl(i))/cw:(y-ct(i))/ch;if(i==g.bin)return null;return f>.25&&f<.75?{i,merge:1}:{i,after:f>=.75,p:h?cl(i)+(f>=.75?cw:0):ct(i)+(f>=.75?ch:0)}};
- const zone=z=>z=='x'?[L.P.l,L.P.b-14,L.P.w,Math.max(24,H-L.P.b+8)]:[4,L.P.t,Math.max(30,L.P.l+10),L.P.h];
- V.drop=(x,y,go)=>{const r=cv.getBoundingClientRect();x-=r.left;y-=r.top;if(x<0||y<0||x>r.width||y>r.height){if(drop){drop=null;draw()}return null}const z=x<L.P.l+34&&y<L.P.b-10?'y':'x';drop=go?null:z;if(!go)draw();return z};
+ const side=()=>70;// how far into the plot the side axis catches a dropped attribute
+ const zone=z=>z=='x'?[L.P.l,L.P.b-14,L.P.w,Math.max(24,H-L.P.b+8)]:[4,L.P.t,L.P.l+side()-4,L.P.h];
+ V.drop=(x,y,go)=>{const r=cv.getBoundingClientRect();x-=r.left;y-=r.top;if(x<0||y<0||x>r.width||y>r.height){if(drop){drop=null;draw()}return null}const z=x<L.P.l+side()&&y<L.P.b-10?'y':'x';drop=go?null:z;if(!go)draw();return z};
  function place(now){if(!W||!H||!C(o.coll))return;legend();L=layout(o,W,H,cx,key.hidden?0:key.offsetWidth+4,fz);V.L=L;const to=L.pos,c=L.c;let from=cur;cancelAnimationFrame(anim);
   if(c.runs!==V.runs){if(V.runs!==undefined&&!V.grow)from=[];V.runs=c.runs}// a fresh run is a fresh sample, so its cases arrive as new ones
   const jump=()=>{cur=to.map(q=>q&&{...q});gu=1;draw()},was=from.length;if(now||still.matches||to.length<was||to.length>4000){jump();return}
