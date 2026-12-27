@@ -31,6 +31,14 @@ Upload everything in this folder, keeping the names, to any web host. The addres
 
 Try it: `?open=lessons/example-class.csv`. The built-in samples have links too: `?sample=penguins`, `faithful`, `classd`, `dice`, `cats`.
 
+## Choose which tools students start with
+Press **More tools** (or **Tools** when all are showing), check the ones you want, then open **For teachers: student link** and copy the link. It adds `&tools=` and a list, such as `?sample=classd&tools=order,stack,counts`. A link without a list shows every tool. A saved file keeps the tools that were showing. Students can always turn on others, so this is a starting point, not a lock.
+
+The names are `separate`, `order`, `stack`, `counts`, `label`, `key`, `averages`, `hats`, `dividers`, `reference`, `ruler`, `line`, `meter`, `cards`, `table`, `plot`, `sampler`, `slider` and `text`.
+
+## More room on the screen
+**Full screen** hides the browser's own bars. The same button, or Esc, brings them back. In Chrome, installing the page as an app also gives it a window without tabs or an address bar, if the school allows it.
+
 ## Where student work lives
 Wherever the student chooses. The first **Save** asks for a name, then opens Chrome's own "choose where to save" window. On a Chromebook that window can include Google Drive. After that, **Save** (or Ctrl+S) updates the same file. **File > Save a copy** picks a new place, and **File > Open** brings work back.
 
