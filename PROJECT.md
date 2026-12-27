@@ -2,13 +2,13 @@
 
 Where the project stands, why it is the way it is, and what comes next. The [README](README.md) explains how to use and host the app.
 
-*Last updated December 26, 2026*
+*Last updated December 27, 2026*
 
 ## Status
 
 | Part | State |
 |---|---|
-| [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 26, 2026, in Chrome on a computer. |
+| [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 27, 2026, in Chrome on a computer. |
 | [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Four student videos and a tour for adults. |
 | Classroom use | Not yet tried with a class. |
 
@@ -37,6 +37,11 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Keep the old `data-bench` repository.** It forwards links made before the project was renamed.
 
 ## Log
+
+**December 27, 2026**
+- Made the side of a plot easier to hit: an attribute dropped within about 140 pixels of the side axis now goes there (it was about 35), so it no longer replaces the bottom attribute by surprise.
+- The next-card arrow now goes from the last card back to the first. It used to add a blank case. To add one, use Options > New case on the cards.
+- All 34 app checks and 27 saving checks passed, along with 14 new checks of these two changes.
 
 **December 26, 2026**
 - Renamed from Data Bench to Dotective, because other projects already used the first name. Old links and saved files still work.
