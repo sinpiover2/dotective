@@ -121,7 +121,7 @@ async function collect(h,n){if(collecting){collecting=0;return}const s=obj(h.his
  while(go()&&i<n){const t=performance.now();while(i<n&&performance.now()-t<90)h.rows.push(one());for(const v of hv()){v.tail=1;v.ms=200;v.up()}await nap(16)}
  for(const v of[...hv(),...pv()]){v.ms=0;v.tail=0}const mine=collecting==me||!collecting;s.add=keep;if(mine)collecting=0;if(C(h.id)==h){render();toast(`${i} more collected.`)}}
 const round=v=>v===null?null:+v.toFixed(3);
-function collectMenu(a){const o=curPlot();if(!o)return;const L=views[o.id].L,c=C(o.coll),q=statsOf(o,L),s=doc.objs.find(z=>z.kind=='sampler'&&z.res==c.id);
+function collectMenu(a,o=curPlot()){if(!o)return;const L=views[o.id].L,c=C(o.coll),q=statsOf(o,L),s=doc.objs.find(z=>z.kind=='sampler'&&z.res==c.id);
  if(!s){toast('Collect works on a plot of sampler results. Run a sampler, plot its results, then collect a statistic.');return}if(!q.length){toast('First show a statistic on the plot, such as a mean, a count or a percent.');return}
  menu(a,[{h:'Collect which statistic?'},...q.slice(0,40).map(z=>{const v=round(measure(c,z));return{t:`${z.t}: ${show(v)}`,f:()=>act(()=>keepStat(s,z,v))}})])}
 // Start a history with this statistic, or add it to the history there is.
