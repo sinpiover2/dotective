@@ -8,7 +8,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 
 | Part | State |
 |---|---|
-| [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 27, 2026, in Chrome on a computer. |
+| [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 28, 2026, in Chrome on a computer. |
 | [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Four student videos and a tour for adults. |
 | Classroom use | Not yet tried with a class. |
 
@@ -29,7 +29,15 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Don't give the answer away in the question.** The coin replaced a guessed quiz, because "he guessed" already tells students it was luck.
 - **Only data that is free to share** goes in this repository.
 - **Teachers set the starting tools, students can add more.** Hiding a tool keeps the screen simple; it is not a lock.
+- **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task.
 - **No accounts, no student information.** Students save their own files where they choose.
+
+## Names for the parts of the screen
+
+- **Desk:** the space where the windows sit.
+- **Toolbar:** the gray band at the top that holds the tools.
+
+Use these names in tutorials and lessons.
 
 ## Changing things
 
@@ -40,6 +48,10 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 ## Log
 
 **December 28, 2026**
+- Added two guided tutorials: the basic moves (`?tutorial=moves`) and the sampler (`?tutorial=sampler`). Each gives one direction at a time, and Next appears once the student has done it. Both are in the File menu. Not yet tried with a class or on a Chromebook.
+- Moving a dot now keeps the normal arrow pointer. The hand covered the dot.
+- The speed slider beside RUN now also sets the pace of Collect.
+- All 34 app checks and 27 saving checks passed, along with 142 checks of the tutorials.
 - Fixed Undo right after switching to another activity. It could stop the toolbar and the Redo button from working.
 - All 34 app checks and 27 saving checks passed, along with a new check of this fix.
 
