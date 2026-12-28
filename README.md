@@ -37,7 +37,7 @@ Press **More tools** (or **Tools** when all are showing), check the ones you wan
 The names are `separate`, `order`, `stack`, `counts`, `label`, `key`, `averages`, `hats`, `dividers`, `reference`, `ruler`, `line`, `meter`, `cards`, `table`, `plot`, `sampler`, `slider` and `text`.
 
 ## Guided tutorials
-`?tutorial=moves` opens a short tutorial on the basic moves. It is also in the File menu. Directions sit in their own row above the desk, and **Next** appears when the desk shows that the step is done, whichever way the student did it. **Show me** points to the place, and **Do it for me** does the step. A student can go back or leave at any time and keep the work.
+`?tutorial=moves` opens a short tutorial on the basic moves. `?tutorial=sampler` opens one on the sampler: students make a coin, run it, keep one number from each run and watch those numbers pile up. Both are also in the File menu. Directions sit in their own row above the desk, and **Next** appears when the desk shows that the step is done, whichever way the student did it. **Show me** points to the place, and **Do it for me** does the step. A student can go back or leave at any time and keep the work.
 
 A tutorial can see that a dot moved. It cannot see what a student understood, so the tutorials teach the tool's moves and leave the data to the students. The steps are in `tour.js`.
 
