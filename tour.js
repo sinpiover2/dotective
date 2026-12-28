@@ -166,7 +166,7 @@ function tourTick(){const T=doc.tour&&tour(),bar=$('tour'),was=bar.hidden;bar.hi
  if(fin&&t.far==t.i){t.far++;stopShow();touch()}
  const ready=!last&&t.far>t.i,say=last?T.end:typeof step.say=='function'?step.say(S):step.say;
  const note=!S?R.lost:S.busy?step?.busy||'':last?T.after:fin||(ready?'You have done this step. Try it again, or go on.':step.near?.(S,tourWas)||(tourHelp?step.help:step.hint||''));
- const more=!ready&&tourHelp&&S&&note!=step?.help?' '+(step?.help||''):'';
+ const more=!ready&&tourHelp&&S&&!S.busy&&note!=step?.help?' '+(step?.help||''):'';
  $('tourn').textContent=last?'Your turn':`Step ${t.i+1} of ${T.steps.length}`;if($('tours').textContent!=say)$('tours').textContent=say;if(tourSaid!=note+more||$('tourm').textContent!=tourSaid)$('tourm').textContent=tourSaid=note+more;
  $('tourm').classList.toggle('yes',!!S&&ready);$('tournext').hidden=!ready;const quiet=ready||last||!S||S.busy;$('tourshow').hidden=quiet;$('tourshow').textContent=tourHelp?'Show me again':'Show me';$('tourdo').hidden=quiet||!tourHelp;$('tourback').disabled=!t.i;$('tourover').hidden=!!S;$('tourx').textContent=last?'Close':'Leave tutorial'}
 function tourGo(i){doc.tour.i=i;tourTick();touch();$('tours').focus({preventScroll:true})}
