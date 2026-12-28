@@ -8,6 +8,8 @@ Open it: https://sinpiover2.github.io/dotective/
 
 Videos for students: https://sinpiover2.github.io/dotective/videos/
 
+Tutorials for students: [the basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler)
+
 Project status, decisions and log: [PROJECT.md](PROJECT.md)
 
 *Dot* + *detective*: every dot is a clue, and a hunch has to be backed up with evidence. Until December 2026 this project was called Data Bench. Files and lesson links made with that name still work.
@@ -32,7 +34,7 @@ Upload everything in this folder, keeping the names, to any web host. The addres
 Try it: `?open=lessons/example-class.csv`. The built-in samples have links too: `?sample=penguins`, `faithful`, `classd`, `dice`, `cats`.
 
 ## Choose which tools students start with
-Press **More tools** (or **Tools** when all are showing), check the ones you want, then open **For teachers: student link** and copy the link. It adds `&tools=` and a list, such as `?sample=classd&tools=order,stack,counts`. A link without a list shows every tool. A saved file keeps the tools that were showing. Students can always turn on others, so this is a starting point, not a lock.
+Press **More tools** (or **Tools** when all are showing), check the ones you want, then open **For teachers: student link** and copy the link. It adds `&tools=` and a list, such as `?sample=classd&tools=order,stack,counts`. The link opens the original activity, without changes made on your desk. To share a desk you have changed, save it and make a lesson link as described above. A link without a list shows every tool. A saved file keeps the tools that were showing. Students can always turn on others, so this is a starting point, not a lock.
 
 The names are `separate`, `order`, `stack`, `counts`, `label`, `key`, `averages`, `hats`, `dividers`, `reference`, `ruler`, `line`, `meter`, `cards`, `table`, `plot`, `sampler`, `slider` and `text`.
 
@@ -56,13 +58,15 @@ Student work and data go only where the student saves them. The page does fetch 
 ## Animation
 Motion is part of the lesson. On the slower speeds the sampler shows each choice being made: the balls tumble, the spinner spins, the value rises into its heading, and the finished case joins the table and the plot. Move the speed slider at any time, even during a run. Press Esc to stop.
 
+**Collect** repeats the run and keeps a result from each one. It shows the first few one at a time, at the speed set on the slider, and then does the rest quickly. Press Collect again to stop.
+
 For slow-motion plots, choose Options > Slow-motion animation on any plot. If a Chromebook is set to reduce motion (an accessibility setting), Dotective shows results without the movement.
 
 ## Hidden devices and the lock
 Hide a sampler's devices, then lock it with a password, and students can run it without seeing inside. The lock stops ordinary clicking. It is not real security: someone who opens the saved file in a text editor could still read the contents. There is no way to recover a forgotten password, so keep an unlocked copy.
 
 ## Files
-`core.js` data, statistics, formulas · `plot.js` plots · `sampler.js` chance devices · `app.js` windows, toolbars, files · `tour.js` tutorials · `data.js` sample data · `sw.js` offline copy. When you change a file, raise the number in `CACHE` in `sw.js`.
+`core.js` data, statistics, formulas · `plot.js` plots · `sampler.js` chance devices · `app.js` windows, toolbar, files · `tour.js` tutorials · `data.js` sample data · `sw.js` offline copy. When you change a file, raise the number in `CACHE` in `sw.js`.
 
 Sample data: Palmer Penguins (Horst, Hill and Gorman, 2020, CC0) and R's Old Faithful data. The class data are made up. The Schibsted Grotesk font has its own license, in FONT-LICENSE.txt.
 

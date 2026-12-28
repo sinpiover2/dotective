@@ -10,13 +10,16 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 |---|---|
 | [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 28, 2026, in Chrome on a computer. |
 | [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Four student videos and a tour for adults. |
+| [Basic moves tutorial](https://sinpiover2.github.io/dotective/?tutorial=moves) and [sampler tutorial](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 142 of 142 tutorial checks passed on December 28, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
 | Classroom use | Not yet tried with a class. |
 
 ## Next
 
 - [ ] Open the app and the video page on a school Chromebook, to check that the school filter allows both.
+- [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and both tutorials.
 - [ ] Save to Google Drive from a Chromebook, then open the file again.
 - [ ] Listen to all five videos for mispronounced words, especially "Dotective" and "Iapetus."
+- [ ] Watch a few students use the basic moves tutorial without help, and note where they stop or misread a direction.
 - [ ] Try the first lesson with a class and note what students do that we did not expect.
 
 ## Decisions to keep
@@ -28,8 +31,8 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Name an idea after students have seen it.** In "Is this coin fair?", the word *distribution* arrives only once the shape has built up.
 - **Don't give the answer away in the question.** The coin replaced a guessed quiz, because "he guessed" already tells students it was luck.
 - **Only data that is free to share** goes in this repository.
-- **Teachers set the starting tools, students can add more.** Hiding a tool keeps the screen simple; it is not a lock.
-- **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task.
+- **Teachers set the starting tools, students can add more.** Hiding a tool keeps the screen simple; it is not a lock. The list of tools must not cover the work.
+- **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task. The sampler tutorial stops before saying what the pile of results means, and it does not use the word *distribution*.
 - **No accounts, no student information.** Students save their own files where they choose.
 
 ## Names for the parts of the screen
@@ -42,26 +45,34 @@ Use these names in tutorials and lessons.
 ## Changing things
 
 - **After any change to the app,** raise the number in `CACHE` in `sw.js`, or returning students may keep the old version.
+- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks and 142 tutorial checks. The scripts are in the private project files, not in this repository.
+- **To change or add a tutorial,** edit `tour.js`. The notes at the top explain the parts of a step. The File menu lists every tutorial in that file.
+- **To add a tool,** build it, then list it in `GROUPS` in `app.js`, so that it appears in the list of tools and its name works in student links. Add the name to the list in the README.
 - **The video page** is `videos/index.html`. Edit it directly.
 - **Keep the old `data-bench` repository.** It forwards links made before the project was renamed.
 
 ## Log
 
-**December 28, 2026**
-- Added two guided tutorials: the basic moves (`?tutorial=moves`) and the sampler (`?tutorial=sampler`). Each gives one direction at a time, and Next appears once the student has done it. Both are in the File menu. Not yet tried with a class or on a Chromebook.
-- Moving a dot now keeps the normal arrow pointer. The hand covered the dot.
-- The speed slider beside RUN now also sets the pace of Collect.
-- All 34 app checks and 27 saving checks passed, along with 142 checks of the tutorials.
-- Fixed Undo right after switching to another activity. It could stop the toolbar and the Redo button from working.
-- All 34 app checks and 27 saving checks passed, along with a new check of this fix.
+Dates are Pacific time.
 
-**December 27, 2026**
-- Put the tools in named groups that can be shown or hidden with More tools, which opens beside the desk and does not cover it. In a small window it opens above the desk.
-- A teacher can choose the starting tools and copy a student link that opens with them. Students can still turn on others. Saved files keep the choice too.
-- Added a Full screen button.
-- Made the side of a plot easier to hit: an attribute dropped within 70 pixels of the side axis now goes there (it was 34), so it no longer replaces the bottom attribute by surprise.
-- The next-card arrow now goes from the last card back to the first. It used to add a blank case. To add one, use Options > New case on the cards.
-- All 34 app checks and 27 saving checks passed, along with 14 new checks of these two changes.
+**December 28, 2026**
+- Brought this record and the README up to date.
+- Added two guided tutorials: the basic moves (`?tutorial=moves`, seven steps) and the sampler (`?tutorial=sampler`, ten steps). Each gives one direction at a time, and Next appears once the student has done it. Both are in the File menu. ([#4](https://github.com/sinpiover2/dotective/pull/4))
+- Moving a dot now keeps the normal arrow pointer. The hand covered the dot. (#4)
+- The speed slider beside RUN now also sets the pace of Collect while it shows results one at a time. (#4)
+- Settled on *desk* and *toolbar* as the names for the two main parts of the screen. (#4)
+- Fixed Undo right after switching to another activity. It could stop the toolbar and the Redo button from working. ([#3](https://github.com/sinpiover2/dotective/pull/3))
+- Before each of these two updates, all 34 app checks and 27 saving checks passed. So did 142 checks of the tutorials and a new check of the Undo fix.
+
+**December 26, 2026, evening**
+
+A tester found the app tricky to navigate, which led to these changes.
+- Put the tools in named groups that can be shown or hidden with More tools, which opens beside the desk and does not cover it. In a small window it opens above the desk. ([#2](https://github.com/sinpiover2/dotective/pull/2))
+- A teacher can choose the starting tools and copy a student link that opens with them. Students can still turn on others. Saved files keep the choice too. (#2)
+- Added a Full screen button. (#2)
+- Made the side of a plot easier to hit: an attribute dropped within 70 pixels of the side axis now goes there (it was 34), so it no longer replaces the bottom attribute by surprise. ([#1](https://github.com/sinpiover2/dotective/pull/1))
+- The next-card arrow now goes from the last card back to the first. It used to add a blank case. To add one, use Options > New case on the cards. (#1)
+- All 34 app checks and 27 saving checks passed, along with 14 new checks of the two changes in #1.
 
 **December 26, 2026**
 - Renamed from Data Bench to Dotective, because other projects already used the first name. Old links and saved files still work.
