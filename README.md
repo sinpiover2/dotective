@@ -39,9 +39,9 @@ Press **More tools** (or **Tools** when all are showing), check the ones you wan
 The names are `separate`, `order`, `stack`, `counts`, `label`, `key`, `averages`, `hats`, `dividers`, `reference`, `ruler`, `line`, `meter`, `cards`, `table`, `plot`, `sampler`, `slider` and `text`.
 
 ## Guided tutorials
-`?tutorial=moves` opens a short tutorial on the basic moves. `?tutorial=sampler` opens one on the sampler: students make a coin, run it, keep one number from each run and watch those numbers pile up. Both are also in the File menu. Directions sit in their own row above the desk, and **Next** appears when the desk shows that the step is done, whichever way the student did it. **Show me** points to the place, and **Do it for me** does the step. A student can go back or leave at any time and keep the work.
+`?tutorial=moves` opens a short tutorial on the basic moves. `?tutorial=sampler` opens one on the sampler: students make a coin, run it, keep one number from each run and watch those numbers pile up. It ends with two questions about that distribution and an investigation of the student's own. Both are also in the File menu. Directions sit in their own row above the desk, and **Next** appears when the desk shows that the step is done, whichever way the student did it. **Show me** points to the place, and **Do it for me** does the step. A student can go back or leave at any time and keep the work.
 
-A tutorial can see that a dot moved. It cannot see what a student understood, so the tutorials teach the tool's moves and leave the data to the students. The steps are in `tour.js`.
+A tutorial can see that a dot moved. It cannot see what a student understood, so the tutorials teach the tool's moves. Questions about what the data say are left for students to think over or discuss, and the tutorials do not give answers to them. The steps are in `tour.js`.
 
 ## More room on the screen
 **Full screen** hides the browser's own bars. The same button, or Esc, brings them back. In Chrome, installing the page as an app also gives it a window without tabs or an address bar, if the school allows it.
@@ -58,7 +58,7 @@ Student work and data go only where the student saves them. The page does fetch 
 ## Animation
 Motion is part of the lesson. On the slower speeds the sampler shows each choice being made: the balls tumble, the spinner spins, the value rises into its heading, and the finished case joins the table and the plot. Move the speed slider at any time, even during a run. Press Esc to stop.
 
-**Collect** repeats the run and keeps a result from each one. It shows the first few one at a time, at the speed set on the slider, and then does the rest quickly. Press Collect again to stop.
+**Collect a statistic** is at the bottom right of a plot of the sampler's results, and in that plot's Options. It keeps one number from each run. **Collect** then repeats the run and keeps a result from each one. It shows the first few one at a time, at the speed set on the slider, and then does the rest quickly. Press Collect again to stop.
 
 For slow-motion plots, choose Options > Slow-motion animation on any plot. If a Chromebook is set to reduce motion (an accessibility setting), Dotective shows results without the movement.
 

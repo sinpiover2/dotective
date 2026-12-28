@@ -10,7 +10,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 |---|---|
 | [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 28, 2026, in Chrome on a computer. |
 | [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Four student videos and a tour for adults. |
-| [Basic moves tutorial](https://sinpiover2.github.io/dotective/?tutorial=moves) and [sampler tutorial](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 142 of 142 tutorial checks passed on December 28, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
+| [Basic moves tutorial](https://sinpiover2.github.io/dotective/?tutorial=moves) and [sampler tutorial](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 159 of 159 tutorial checks passed on December 28, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
 | Classroom use | Not yet tried with a class. |
 
 ## Next
@@ -32,7 +32,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Don't give the answer away in the question.** The coin replaced a guessed quiz, because "he guessed" already tells students it was luck.
 - **Only data that is free to share** goes in this repository.
 - **Teachers set the starting tools, students can add more.** Hiding a tool keeps the screen simple; it is not a lock. The list of tools must not cover the work.
-- **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task. The sampler tutorial stops before saying what the pile of results means, and it does not use the word *distribution*.
+- **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task. The sampler tutorial also ends by asking what a fair coin usually does in 10 flips, and which results would make students doubt a coin and how confident they would be. It names *distribution* only there, once they have built one, and it does not give the answers.
 - **No accounts, no student information.** Students save their own files where they choose.
 
 ## Names for the parts of the screen
@@ -45,7 +45,7 @@ Use these names in tutorials and lessons.
 ## Changing things
 
 - **After any change to the app,** raise the number in `CACHE` in `sw.js`, or returning students may keep the old version.
-- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks and 142 tutorial checks. The scripts are in the private project files, not in this repository.
+- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks, 159 tutorial checks and 24 checks of the Collect a statistic button. The scripts are in the private project files, not in this repository.
 - **To change or add a tutorial,** edit `tour.js`. The notes at the top explain the parts of a step. The File menu lists every tutorial in that file.
 - **To add a tool,** build it, then list it in `GROUPS` in `app.js`, so that it appears in the list of tools and its name works in student links. Add the name to the list in the README.
 - **The video page** is `videos/index.html`. Edit it directly.
@@ -56,13 +56,17 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 28, 2026**
+- Added a "Collect a statistic" button at the bottom right of any plot of a sampler's results. Before, it was only in the plot's Options menu, where it was hard to find. It is still there too. ([#6](https://github.com/sinpiover2/dotective/pull/6))
+- The sampler tutorial now uses that button. After its ten steps, it asks two questions about the distribution, then has students investigate a chance question of their own, with three ideas for anyone who wants one. (#6)
+- When Repeat changes in the sampler, the number line under the pile of collected results now changes to fit. (#6)
+- Before #6 went live, all 34 app checks, 27 saving checks, 159 tutorial checks and 24 checks of the new button passed.
 - Brought this record and the README up to date.
 - Added two guided tutorials: the basic moves (`?tutorial=moves`, seven steps) and the sampler (`?tutorial=sampler`, ten steps). Each gives one direction at a time, and Next appears once the student has done it. Both are in the File menu. ([#4](https://github.com/sinpiover2/dotective/pull/4))
 - Moving a dot now keeps the normal arrow pointer. The hand covered the dot. (#4)
 - The speed slider beside RUN now also sets the pace of Collect while it shows results one at a time. (#4)
 - Settled on *desk* and *toolbar* as the names for the two main parts of the screen. (#4)
 - Fixed Undo right after switching to another activity. It could stop the toolbar and the Redo button from working. ([#3](https://github.com/sinpiover2/dotective/pull/3))
-- Before each of these two updates, all 34 app checks and 27 saving checks passed. So did 142 checks of the tutorials and a new check of the Undo fix.
+- Before #3 and #4, all 34 app checks and 27 saving checks passed. So did 142 checks of the tutorials and a new check of the Undo fix.
 
 **December 26, 2026, evening**
 
