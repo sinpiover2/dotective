@@ -9,6 +9,7 @@
 //   help  more detail, shown with Show me
 //   show  where to point: [{ring}] or [{ring, to, name}] for a drag
 //   fix   does the step, for a student who cannot (self: it keeps its own Undo)
+//   ask   a question to think over. The app cannot judge the answer, so Next is there from the start
 // A tutorial can say how to read its desk (desk), build its own start (make) and place new windows (slot).
 const numberAcross=S=>S.plots.some(p=>['x','y'].some(k=>isNum(S.c,p[k].a)&&p[k].l==TOP));
 const showing=(S,id)=>S.plots.find(p=>p.x.l&&p.x.a==id||p.y.l&&p.y.a==id);
@@ -61,6 +62,9 @@ const TOURS={moves:{t:'Tutorial: the basic moves',sample:'classd',tools:['stack'
 // The sampler tutorial: a coin, a run, one number kept from each run, and the pile those numbers make. It stops before saying what the pile means.
 // New windows go to set places, so that the box, the flips and the pile all stay in sight.
 const coinSpots=()=>{const W=Math.max(880,desk.clientWidth),H=Math.max(440,desk.clientHeight-16),a=340,b=Math.max(300,Math.min(360,W*.26)),x=a+b+24,t=Math.max(332,H-200);return{box:{X:8,Y:8,w:a,h:t},flips:{X:8,Y:t+16,w:a,h:H-t-8},plot:{X:a+16,Y:8,w:b,h:H},kept:{X:x,Y:8,w:W-x-8,h:174},pile:{X:x,Y:190,w:W-x-8,h:H-182}}};
+const pileLine=n=>({lo:-n*.05,hi:n*1.05});
+// When Repeat changes, a pile of counts needs a number line to match.
+function stretch(s,was){for(const o of doc.objs)if(o.kind=='plot'&&C(o.coll)?.hist?.sampler==s.id&&o.x.hi===pileLine(was).hi)Object.assign(o.x,pileLine(s.rep))}
 const headOf=(o,name)=>o&&[...views[o.id].w.querySelectorAll('.an')].find(e=>e.textContent==name);
 const tableOf=c=>c&&doc.objs.find(o=>o.kind=='table'&&o.coll==c.id&&!o.hid),plotsOf=c=>c?doc.objs.filter(o=>o.kind=='plot'&&o.coll==c.id&&!o.hid):[];
 const coinSides=s=>{const v=s.devs[0].items.map(t=>String(t.v).trim());return v.length==2&&v.some(x=>/^h/i.test(x))&&v.some(x=>/^t/i.test(x))};
@@ -69,7 +73,7 @@ TOURS.sampler={t:'Tutorial: the sampler',tools:['stack','counts','plot'],
  slot:o=>{const s=doc.objs.find(q=>q.kind=='sampler'),c=C(o.coll),at=coinSpots();if(!s||!c)return null;const flips=c.id==s.res,kept=c.hist?.sampler==s.id;if(!flips&&!kept||doc.objs.some(q=>q.kind==o.kind&&q.coll==c.id))return null;
   if(o.kind=='table')return flips?at.flips:at.kept;if(o.kind!='plot')return null;if(flips)return at.plot;
   // The pile gets a number line that is long enough from the start, so it does not shift as results come in.
-  const a=c.attrs.find(a=>a.q),top=a?.q.fn=='n'?s.rep:a?.q.fn=='pct'?100:0;return top?{...at.pile,x:{a:a.id,l:TOP,lo:-top*.05,hi:top*1.05},stack:'v'}:at.pile},
+  const a=c.attrs.find(a=>a.q),top=a?.q.fn=='n'?s.rep:a?.q.fn=='pct'?100:0;return top?{...at.pile,x:{a:a.id,l:TOP,...pileLine(top)},stack:'v'}:at.pile},
  desk:i=>{const s=doc.objs.find(o=>o.kind=='sampler'&&!o.hid);if(!s)return{lost:'The sampler is missing. Press Undo until it comes back, or start over.'};
   const c=C(s.res),h=Object.values(doc.colls).find(d=>d.hist?.sampler==s.id),p=plotsOf(c),hp=plotsOf(h)[0],flips=tableOf(c),kept=tableOf(h),gone=t=>({lost:t+' Press Undo until it comes back, or start over.'}),busy=!!views[s.id]?.busy?.()||!!collecting;
   if(i>1&&i<10&&!c?.rows.length&&!busy)return{lost:'There are no flips to work with. Press RUN to make some.'};if(i==3&&!flips)return gone(`The table “${c.name}” is missing.`);if(i>2&&i<7&&!p.length)return gone(`The plot “${c.name}” is missing.`);if(i>6&&i<10&&!kept)return gone(`The table “${h?.name||'History of Coin'}” is missing.`);if(i==9&&!hp)return gone(`The plot “${h.name}” is missing.`);
@@ -135,8 +139,13 @@ TOURS.sampler={t:'Tutorial: the sampler',tools:['stack','counts','plot'],
    near:(S,was)=>S.h.rows.length>was.n?`${S.h.rows.length-was.n} more so far. Keep collecting.`:'',
    help:'Any large number will do. To turn the animation off, uncheck Animate.',
    show:S=>[{ring:views[S.kept.id].w.querySelector('.collect input')},{ring:views[S.kept.id].w.querySelector('.collect .go')}],
-   self:1,fix:S=>{collect(S.h,100)}}],
- end:'Now build a sampler for a chance question of your own.',after:'Change what is in the box, run it, and tell someone what you see.'};
+   self:1,fix:S=>{collect(S.h,100)}},
+  {ask:1,say:S=>`Look at the plot “${S?.h?.name||'History of Coin'}.” What does a fair coin usually do in ${S?S.s.rep:10} flips?`,
+   done:()=>'The shape the dots make is called a distribution. Which results are common, and which are rare?'},
+  {ask:1,say:'Which results would make you doubt a coin, and how confident would you be?',
+   done:()=>'Point to something in the plot that supports your answer. Then find out whether someone else agrees.'}],
+ end:'Now investigate a chance question of your own.',after:'Clear the desk to start with a new box. Undo brings the coin back.',
+ ideas:['Does the distribution change shape with 20 or 50 flips, not 10? Press Erase in the table, change Repeat, and collect again.','What if the box holds 2 heads and 1 tails? Could a friend tell from the plot?','If you guess on a true or false quiz with 10 questions, how often would you get 7 or more right?']};
 const showTool=k=>{if(!toolsOn().has(k))setTools([...toolsOn(),k]);return[{ring:where[k]}]};
 
 // ---- reading the desk ----
@@ -156,19 +165,19 @@ function dotBox(S,low){const v=views[S.plots[0].id].L.pos.filter(q=>q&&!q.pie);i
 
 // ---- the strip of directions ----
 // It has its own row above the desk, so it never covers the work.
-let tourAt=null,tourWas=null,tourHelp=false,tourSaid='';const tourSnaps={};
+let tourAt=null,tourWas=null,tourHelp=false,tourSaid='',tourIdea=-1;const tourSnaps={};
 const tourKey=()=>doc.tour.id+doc.tour.i;
 function tourTick(){const T=doc.tour&&tour(),bar=$('tour'),was=bar.hidden;bar.hidden=!T;document.body.classList.toggle('touring',!!T);if(!T){tourAt=null;stopShow();if(!was)placePanel();return}
  const t=doc.tour,step=T.steps[t.i],R=readDesk(T),S=R.lost?null:R;
- if(tourAt!=tourKey()){tourAt=tourKey();tourWas=null;tourHelp=false;stopShow()}
+ if(tourAt!=tourKey()){tourAt=tourKey();tourWas=null;tourHelp=false;tourIdea=-1;stopShow()}
  if(S&&!tourWas){tourWas=look(S);tourSnaps[tourAt]||=snap()}
  const last=!step,fin=S&&!S.busy&&step?.done(S,tourWas)||'';
  if(fin&&t.far==t.i){t.far++;stopShow();touch()}
  const ready=!last&&t.far>t.i,say=last?T.end:typeof step.say=='function'?step.say(S):step.say;
- const note=!S?R.lost:S.busy?step?.busy||'':last?T.after:fin||(ready?'You have done this step. Try it again, or go on.':step.near?.(S,tourWas)||(tourHelp?step.help:step.hint||''));
+ const note=last?(tourIdea<0?T.after:T.ideas[tourIdea]):!S?R.lost:S.busy?step?.busy||'':fin||(ready?'You have done this step. Try it again, or go on.':step.near?.(S,tourWas)||(tourHelp?step.help:step.hint||''));
  const more=!ready&&tourHelp&&S&&!S.busy&&note!=step?.help?' '+(step?.help||''):'';
- $('tourn').textContent=last?'Your turn':`Step ${t.i+1} of ${T.steps.length}`;if($('tours').textContent!=say)$('tours').textContent=say;if(tourSaid!=note+more||$('tourm').textContent!=tourSaid)$('tourm').textContent=tourSaid=note+more;
- $('tourm').classList.toggle('yes',!!S&&ready);$('tournext').hidden=!ready;const quiet=ready||last||!S||S.busy;$('tourshow').hidden=quiet;$('tourshow').textContent=tourHelp?'Show me again':'Show me';$('tourdo').hidden=quiet||!tourHelp;$('tourback').disabled=!t.i;$('tourover').hidden=!!S;$('tourx').textContent=last?'Close':'Leave tutorial'}
+ $('tourn').textContent=last?'Your turn':step.ask?'Think it over':`Step ${t.i+1} of ${T.steps.filter(q=>!q.ask).length}`;if($('tours').textContent!=say)$('tours').textContent=say;if(tourSaid!=note+more||$('tourm').textContent!=tourSaid)$('tourm').textContent=tourSaid=note+more;
+ $('tourm').classList.toggle('yes',!!S&&ready);$('tournext').hidden=!ready;const quiet=ready||last||!S||S.busy;$('tourshow').hidden=quiet;$('tourshow').textContent=tourHelp?'Show me again':'Show me';$('tourdo').hidden=quiet||!tourHelp;$('tourback').disabled=!t.i;$('tourover').hidden=!!S||last;$('touridea').hidden=!last||!T.ideas;$('touridea').textContent=tourIdea<0?'Give me an idea':'Another idea';$('tourclear').hidden=!last||!T.make;$('tourx').textContent=last?'Close':'Leave tutorial'}
 function tourGo(i){doc.tour.i=i;tourTick();touch();$('tours').focus({preventScroll:true})}
 // Back puts the desk the way it was when that step began. Undo brings the later picture back.
 function tourBack(){const t=doc.tour,i=t.i-1,s=tourSnaps[t.id+i];if(!s){tourGo(i);return}
@@ -190,5 +199,8 @@ function tourShow(){const T=tour(),step=T?.steps[doc.tour.i];const S=T&&readDesk
   if(!still.matches)g.animate([{transform:at(a),offset:0},{transform:at(a),offset:.2},{transform:at(s.to),offset:.8},{transform:at(s.to),offset:1}],{duration:2200,iterations:3,easing:'ease-in-out'})}
  showT=setTimeout(stopShow,6600)}
 function tourDo(){const T=tour(),S=T&&readDesk(T),step=T?.steps[doc.tour.i];if(!S||S.lost||!step)return;stopShow();step.self?step.fix(S):act(()=>step.fix(S))}
+// A new box, ready for a student's own question. Undo brings the earlier work back.
+function tourClear(){const T=tour();if(T?.make)act(()=>{doc.colls={};doc.objs=[];T.make()})}
+$('touridea').onclick=()=>{tourIdea=(tourIdea+1)%tour().ideas.length;tourTick()};$('tourclear').onclick=tourClear;
 $('tournext').onclick=()=>tourGo(doc.tour.i+1);$('tourback').onclick=tourBack;$('tourshow').onclick=tourShow;$('tourdo').onclick=tourDo;$('tourx').onclick=tourLeave;$('tourover').onclick=()=>startTour(doc.tour.id);
 addEventListener('pointerdown',e=>{if(!$('tour').contains(e.target))stopShow()},true);
