@@ -2,7 +2,7 @@
 
 Where the project stands, why it is the way it is, and what comes next. The [README](README.md) explains how to use and host the app.
 
-*Last updated December 27, 2026*
+*Last updated December 28, 2026*
 
 ## Status
 
@@ -38,6 +38,10 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Keep the old `data-bench` repository.** It forwards links made before the project was renamed.
 
 ## Log
+
+**December 28, 2026**
+- Fixed Undo right after switching to another activity. It could stop the toolbar and the Redo button from working.
+- All 34 app checks and 27 saving checks passed, along with a new check of this fix.
 
 **December 27, 2026**
 - Put the tools in named groups that can be shown or hidden with More tools, which opens beside the desk and does not cover it. In a small window it opens above the desk.
