@@ -33,6 +33,8 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Only data that is free to share** goes in this repository.
 - **Teachers set the starting tools, students can add more.** Hiding a tool keeps the screen simple; it is not a lock. The list of tools must not cover the work.
 - **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task. The sampler tutorial also ends by asking what a fair coin usually does in 10 flips, and which results would make students doubt a coin and how confident they would be. It names *distribution* only there, once they have built one, and it does not give the answers.
+- **The selected window is dark, and only that one.** Every other title bar is light gray. This uses no color, because color belongs to the data.
+- **The pointer is an arrow, not a hand.** A hand covers what students are pointing at. The move, resize and crosshair pointers stay.
 - **No accounts, no student information.** Students save their own files where they choose.
 
 ## Names for the parts of the screen
@@ -45,7 +47,7 @@ Use these names in tutorials and lessons.
 ## Changing things
 
 - **After any change to the app,** raise the number in `CACHE` in `sw.js`, or returning students may keep the old version.
-- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks, 159 tutorial checks and 24 checks of the Collect a statistic button. The scripts are in the private project files, not in this repository.
+- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks, 159 tutorial checks, 24 checks of the Collect a statistic button, and 34 checks of selection and the pointer. The scripts are in the private project files, not in this repository.
 - **To change or add a tutorial,** edit `tour.js`. The notes at the top explain the parts of a step. The File menu lists every tutorial in that file.
 - **To add a tool,** build it, then list it in `GROUPS` in `app.js`, so that it appears in the list of tools and its name works in student links. Add the name to the list in the README.
 - **The video page** is `videos/index.html`. Edit it directly.
@@ -56,6 +58,12 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 28, 2026**
+- Made it clear which window is selected. It has a dark title bar and a thick border, and the others have light gray bars. Before, the last plot used looked selected too. ([#7](https://github.com/sinpiover2/dotective/pull/7))
+- Pointing at a plot tool on the toolbar now puts a dashed outline around the plot it will change. It also works by keyboard, and with a tap on a touchscreen. (#7)
+- Each title bar now has a small icon for its type, so a plot and a table with the same name can be told apart. (#7)
+- Replaced the hand pointer with the arrow everywhere in the app. (#7)
+- The tools no longer change a plot that is hidden, and the note below a plot no longer runs under the buttons. (#7)
+- Before #7 went live, all 34 app checks, 27 saving checks, 159 tutorial checks, 24 checks of the Collect button and 34 new checks passed, in Chrome on a computer.
 - Added a "Collect a statistic" button at the bottom right of any plot of a sampler's results. Before, it was only in the plot's Options menu, where it was hard to find. It is still there too. ([#6](https://github.com/sinpiover2/dotective/pull/6))
 - The sampler tutorial now uses that button. After its ten steps, it asks two questions about the distribution, then has students investigate a chance question of their own, with three ideas for anyone who wants one. (#6)
 - When Repeat changes in the sampler, the number line under the pile of collected results now changes to fit. (#6)
