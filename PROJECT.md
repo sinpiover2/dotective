@@ -9,7 +9,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 | Part | State |
 |---|---|
 | [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 28, 2026, in Chrome on a computer. |
-| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Four student videos and a tour for adults. |
+| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to both tutorials, four student videos and a tour for adults. |
 | [Basic moves tutorial](https://sinpiover2.github.io/dotective/?tutorial=moves) and [sampler tutorial](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 159 of 159 tutorial checks passed on December 28, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
 | Classroom use | Not yet tried with a class. |
 
@@ -58,6 +58,7 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 28, 2026**
+- Added a Tutorials section to the video page, above the videos, with a button that opens each tutorial. It is also in the page's menu. Checked both buttons and the layout at three screen widths, in Chrome on a computer. ([#8](https://github.com/sinpiover2/dotective/pull/8))
 - Made it clear which window is selected. It has a dark title bar and a thick border, and the others have light gray bars. Before, the last plot used looked selected too. ([#7](https://github.com/sinpiover2/dotective/pull/7))
 - Pointing at a plot tool on the toolbar now puts a dashed outline around the plot it will change. It also works by keyboard, and with a tap on a touchscreen. (#7)
 - Each title bar now has a small icon for its type, so a plot and a table with the same name can be told apart. (#7)
