@@ -9,6 +9,8 @@
 //   help  more detail, shown with Show me
 //   show  where to point: [{ring}] or [{ring, to, name}] for a drag
 //   fix   does the step, for a student who cannot (self: it keeps its own Undo)
+//   fixt  another name for the button that does the step; can says whether it can
+//   ideas for a student who asks for one
 //   ask   a question to think over. The app cannot judge the answer, so Next is there from the start
 // A tutorial can say how to read its desk (desk), build its own start (make) and place new windows (slot).
 const numberAcross=S=>S.plots.some(p=>['x','y'].some(k=>isNum(S.c,p[k].a)&&p[k].l==TOP));
@@ -59,6 +61,83 @@ const TOURS={moves:{t:'Tutorial: the basic moves',sample:'classd',tools:['stack'
    fix:S=>mixUp(S.plots[0])}],
  end:'Now make a picture of your own that shows something about this class.',after:'Then tell someone what you see. More tools, at the right end of the toolbar, has other ways to look.'}};
 
+// Entering data: a question first, then attributes, cases, a unit, a check for mistakes and a saved file.
+// The cases are things and not people, so nobody types in facts about a classmate. The app never makes up data unless a student asks, and then it says so.
+const PENCILS=[['yellow',17.5],['yellow',12],['red',15],['blue',9.5],['green',14],['yellow',18],['blue',16.5],['red',7]];
+function pencils(c,n){const a=[{id:uid('a'),name:'Color',type:'cat'},{id:uid('a'),name:'Length',unit:'cm',type:'num'}];c.name='Pencils (made up)';c.act=null;c.attrs=a;c.rows=PENCILS.slice(0,n).map(p=>({[a[0].id]:p[0],[a[1].id]:p[1]}));sel[c.id]?.clear();curCase[c.id]=0}
+const dataSpots=()=>{const W=Math.max(880,desk.clientWidth),h=Math.max(300,desk.clientHeight-16-(W<1200?Math.max(0,82-$('tour').offsetHeight):0)),t=Math.round(Math.max(236,Math.min(360,W*.24)));return{cards:{X:8,Y:8,w:310,h},table:{X:326,Y:8,w:t,h},plot:{X:334+t,Y:8,w:W-342-t,h}}};
+// Two spellings of one word, such as blue and Blue, make two groups.
+function twins(c){for(const a of c.attrs)if(a.type=='cat'&&!a.f){const m={};for(const v of cats(c,a.id)){const k=v.toLowerCase().replace(/\s+/g,' ').trim();if(m[k])return[m[k],v];m[k]=v}}return null}
+const twinNote=c=>{const t=twins(c);return t?`“${t[0]}” and “${t[1]}” count as two different values. Spell them the same way.`:''};
+const units=t=>/^\s*[-+]?[\d.,]+\s*[^\d\s.,]/.test(t);
+TOURS.data={t:'Tutorial: your own data',title:'My data',tools:['stack','table','plot'],
+ make:()=>{const c=newColl('My data',[],[{}]);addObj({kind:'cards',coll:c.id,...dataSpots().cards})},
+ slot:o=>{const c=C(o.coll);return c&&!c.from&&!c.hist&&/table|plot/.test(o.kind)&&!doc.objs.some(q=>q.kind==o.kind&&!q.hid)?dataSpots()[o.kind]:null},
+ desk:i=>{const seen=doc.objs.filter(o=>!o.hid),mine=o=>{const c=C(o.coll);return c&&!c.from&&!c.hist},cards=seen.find(o=>o.kind=='cards'&&mine(o)),gone=t=>({lost:t+' Press Undo until it comes back, or start over.'});if(!cards)return gone('The cards are missing.');
+  const c=C(cards.coll),table=tableOf(c),plots=plotsOf(c),attrs=c.attrs.filter(a=>!a.off&&!a.f&&!/^Attribute \d+$/.test(a.name));
+  if(i>5&&i<8&&!table)return gone(`The table “${c.name}” is missing.`);if(i>6&&i<9&&!plots.length)return gone(`The plot “${c.name}” is missing.`);
+  return{c,cards,table,plots,attrs,num:attrs.find(a=>a.type=='num'),full:c.rows.filter(r=>attrs.length&&attrs.every(a=>ok(r[a.id]))).length,look:{pick:[...picked(c)].join(),saves}}},
+ steps:[
+  {ask:1,say:'What would you like to find out about some things around you?',
+   ideas:['Pencils in a cup: do some colors get used more than others?','Leaves under one tree: how much do they differ in length?','Books on a shelf: are the newer ones thicker?'],
+   done:()=>'Choose things to look at or measure, such as pencils or leaves. Please do not use facts about people.'},
+  {say:'What will you write down about each one? Type it in “<new attribute>” on the cards.',
+   done:S=>S.attrs.length&&`“${S.attrs[0].name}” is an attribute. Each thing will have its own value for it.`,
+   hint:'It could be Color, for example. Press Enter when you finish typing.',
+   near:S=>S.c.attrs.length?'Give the new attribute a name. Press the small ▾ beside it.':'',
+   help:'Look for the gray words <new attribute> on the cards, at the left.',
+   show:S=>[{ring:$(S.cards.id+'new')}],
+   fix:S=>S.c.attrs.push({id:uid('a'),name:'Color',type:'cat'})},
+  {say:'Add a second attribute, one you can measure or count, such as Length.',
+   done:S=>S.attrs.length>1&&'You can add more now or later.',
+   help:'Click <new attribute> again, type a name and press Enter.',
+   show:S=>[{ring:$(S.cards.id+'new')}],
+   fix:S=>S.c.attrs.push({id:uid('a'),name:'Length',type:'num'})},
+  {say:'This card is for your first thing. Type a value for each attribute.',
+   hint:'Type only the number for a measurement. Its unit comes next.',
+   done:S=>S.full&&S.num&&'One card holds one thing. In Dotective, that is called a case.',
+   near:S=>{const r=S.c.rows.find(r=>S.attrs.some(a=>units(String(r[a.id]??''))));if(r&&!S.num){const v=r[S.attrs.find(a=>units(String(r[a.id]??''))).id];return`“${v}” has more than a number in it. Type only the number, so that it can go on a number line.`}return S.full&&!S.num?'All of these values are words. Change one, or add an attribute that has a number.':''},
+   help:'Click in the Value column, beside the name of the attribute, and type. Enter goes to the next one.',
+   show:S=>{const b=S.attrs.map(a=>$(S.cards.id+a.id)).filter(Boolean);return b.slice(0,6).map(ring=>({ring}))},
+   fixt:'Made-up pencils',fix:S=>{pencils(S.c,1);delete S.c.attrs[1].unit}},
+  {say:S=>`On the cards, type a unit for “${S?.num?.name||'Length'}” in the Unit column and press Enter.`,
+   done:S=>{const a=S.attrs.find(a=>a.type=='num'&&a.unit);if(!a)return'';const v=col(S.c,a.id)[0];return`${ok(v)?`${show(v)} ${a.unit} says more than ${show(v)} alone.`:'The unit goes with every number in this attribute.'}`},
+   hint:'A unit says what the number counts or measures.',
+   near:S=>S.num?'':'None of the attributes has a number yet. Go back one step to add one.',
+   help:'Unit is to the right of Value. It might be cm. For a count, name what you counted, such as pages.',
+   show:S=>S.num?[{ring:$(S.cards.id+S.num.id+'u')}]:[],
+   can:S=>S.num?.name=='Length',fix:S=>S.num.unit='cm'},
+  {say:'You have one case. To add more, a table is quicker. On the toolbar at the top, press Table.',
+   done:S=>S.table&&'The card and the table show the same data. Change one, and the other changes too.',
+   help:'Table is at the left end of the toolbar, the gray band above these directions.',
+   show:()=>showTool('table'),
+   fix:S=>addObj({kind:'table',coll:S.c.id})},
+  {say:'On the toolbar, press Plot.',
+   done:S=>S.plots.length&&`${S.c.rows.length==1?'One dot, for the one thing you have written down.':'One dot for each thing you have written down.'}`,
+   help:'Plot is beside Table on the toolbar.',
+   show:()=>showTool('plot'),
+   fix:S=>addObj(newPlot(S.c.id))},
+  {say:S=>`In the table “${S?S.c.name:'My data'},” press New case. Fill in at least 6 things.`,
+   hint:'Press Tab to go across. At the end of a row, Tab starts a new case.',
+   done:S=>S.full>5&&`${S.full} things, and a dot for each one. Add as many more as you like.`,
+   near:S=>S.full>1?`${S.full} so far. Each new case adds a dot to the plot.`:S.c.rows.length>1&&S.attrs.length?'Fill in a value for every attribute, all the way across the row.':'',
+   help:'New case is under the last row of the table. Click any box to change it.',
+   show:S=>{const b=[...views[S.table.id].w.querySelectorAll('button')].find(b=>b.textContent=='New case');return b?[{ring:b}]:[]},
+   fixt:'Made-up pencils',fix:S=>pencils(S.c,8)},
+  {say:'Check for mistakes. Click a dot in the plot, then compare its card with the real thing.',
+   hint:'Everyone who types in data makes mistakes, so everyone checks.',
+   done:(S,was)=>{const p=[...picked(S.c)];return p.length&&p.join()!=was.pick&&(twinNote(S.c)||`That dot is case ${p.at(-1)+1}. If a value is wrong, fix it on the card. Then check a few more.`)},
+   near:S=>twinNote(S.c),
+   help:'Point at a dot and click once. Its card comes up at the left.',
+   show:S=>[{ring:dotBox({...S,id:{}})}],
+   fix:S=>{const s=picked(S.c),k=s.has(0)&&s.size==1?1:0;s.clear();s.add(k);curCase[S.c.id]=k}},
+  {say:'Press Save, at the top right, so that your data will be there next time.',
+   done:(S,was)=>S.look.saves>was.saves&&'To open it again, choose File, then Open.',
+   help:'Save asks for your name and puts it in the file name. If you cannot save here, skip this step.',
+   show:()=>[{ring:$('bsave')}],
+   self:1,fixt:'Skip this step',fix:()=>{doc.tour.far=Math.max(doc.tour.far,doc.tour.i+1);tourTick()}}],
+ end:'Now use the plot to look into your own question.',after:'Drag an attribute to the plot to begin. What else would you need to write down to answer it?',
+ ideas:['What did you expect to see before you looked? Does the plot agree?','Is one dot far from the others? Is it a mistake, or is that thing really different?','What might change if you added ten more things?']};
 // The sampler tutorial: a coin, a run, one number kept from each run, and the pile those numbers make. It stops before saying what the pile means.
 // New windows go to set places, so that the box, the flips and the pile all stay in sight.
 const coinSpots=()=>{const W=Math.max(880,desk.clientWidth),H=Math.max(440,desk.clientHeight-16),a=340,b=Math.max(300,Math.min(360,W*.26)),x=a+b+24,t=Math.max(332,H-200);return{box:{X:8,Y:8,w:a,h:t},flips:{X:8,Y:t+16,w:a,h:H-t-8},plot:{X:a+16,Y:8,w:b,h:H},kept:{X:x,Y:8,w:W-x-8,h:174},pile:{X:x,Y:190,w:W-x-8,h:H-182}}};
@@ -68,7 +147,7 @@ function stretch(s,was){for(const o of doc.objs)if(o.kind=='plot'&&C(o.coll)?.hi
 const headOf=(o,name)=>o&&[...views[o.id].w.querySelectorAll('.an')].find(e=>e.textContent==name);
 const tableOf=c=>c&&doc.objs.find(o=>o.kind=='table'&&o.coll==c.id&&!o.hid),plotsOf=c=>c?doc.objs.filter(o=>o.kind=='plot'&&o.coll==c.id&&!o.hid):[];
 const coinSides=s=>{const v=s.devs[0].items.map(t=>String(t.v).trim());return v.length==2&&v.some(x=>/^h/i.test(x))&&v.some(x=>/^t/i.test(x))};
-TOURS.sampler={t:'Tutorial: the sampler',tools:['stack','counts','plot'],
+TOURS.sampler={t:'Tutorial: the sampler',clear:1,tools:['stack','counts','plot'],
  make:()=>{const s=newSampler();s.name='Coin';s.devs[0].name='Coin';addObj({...s,...coinSpots().box})},
  slot:o=>{const s=doc.objs.find(q=>q.kind=='sampler'),c=C(o.coll),at=coinSpots();if(!s||!c)return null;const flips=c.id==s.res,kept=c.hist?.sampler==s.id;if(!flips&&!kept||doc.objs.some(q=>q.kind==o.kind&&q.coll==c.id))return null;
   if(o.kind=='table')return flips?at.flips:at.kept;if(o.kind!='plot')return null;if(flips)return at.plot;
@@ -171,21 +250,21 @@ function tourTick(){const T=doc.tour&&tour(),bar=$('tour'),was=bar.hidden;bar.hi
  const t=doc.tour,step=T.steps[t.i],R=readDesk(T),S=R.lost?null:R;
  if(tourAt!=tourKey()){tourAt=tourKey();tourWas=null;tourHelp=false;tourIdea=-1;stopShow()}
  if(S&&!tourWas){tourWas=look(S);tourSnaps[tourAt]||=snap()}
- const last=!step,fin=S&&!S.busy&&step?.done(S,tourWas)||'';
- if(fin&&t.far==t.i){t.far++;stopShow();touch()}
+ const last=!step,ideas=last?T.ideas:step.ideas,fin=S&&!S.busy&&step?.done(S,tourWas)||'';
+ if(fin&&t.far==t.i){t.far++;stopShow();touch(true)}
  const ready=!last&&t.far>t.i,say=last?T.end:typeof step.say=='function'?step.say(S):step.say;
- const note=last?(tourIdea<0?T.after:T.ideas[tourIdea]):!S?R.lost:S.busy?step?.busy||'':fin||(ready?'You have done this step. Try it again, or go on.':step.near?.(S,tourWas)||(tourHelp?step.help:step.hint||''));
+ const note=last?(tourIdea<0?T.after:ideas[tourIdea]):!S?R.lost:S.busy?step?.busy||'':tourIdea>=0?ideas[tourIdea]:fin||(ready?'You have done this step. Try it again, or go on.':step.near?.(S,tourWas)||(tourHelp?step.help:step.hint||''));
  const more=!ready&&tourHelp&&S&&!S.busy&&note!=step?.help?' '+(step?.help||''):'';
- $('tourn').textContent=last?'Your turn':step.ask?'Think it over':`Step ${t.i+1} of ${T.steps.filter(q=>!q.ask).length}`;if($('tours').textContent!=say)$('tours').textContent=say;if(tourSaid!=note+more||$('tourm').textContent!=tourSaid)$('tourm').textContent=tourSaid=note+more;
- $('tourm').classList.toggle('yes',!!S&&ready);$('tournext').hidden=!ready;const quiet=ready||last||!S||S.busy;$('tourshow').hidden=quiet;$('tourshow').textContent=tourHelp?'Show me again':'Show me';$('tourdo').hidden=quiet||!tourHelp;$('tourback').disabled=!t.i;$('tourover').hidden=!!S||last;$('touridea').hidden=!last||!T.ideas;$('touridea').textContent=tourIdea<0?'Give me an idea':'Another idea';$('tourclear').hidden=!last||!T.make;$('tourx').textContent=last?'Close':'Leave tutorial'}
-function tourGo(i){doc.tour.i=i;tourTick();touch();$('tours').focus({preventScroll:true})}
+ $('tourn').textContent=last?'Your turn':step.ask?'Think it over':`Step ${T.steps.slice(0,t.i+1).filter(q=>!q.ask).length} of ${T.steps.filter(q=>!q.ask).length}`;if($('tours').textContent!=say)$('tours').textContent=say;if(tourSaid!=note+more||$('tourm').textContent!=tourSaid)$('tourm').textContent=tourSaid=note+more;
+ $('tourm').classList.toggle('yes',!!S&&ready);$('tournext').hidden=!ready;const quiet=ready||last||!S||S.busy;$('tourshow').hidden=quiet;$('tourshow').textContent=tourHelp?'Show me again':'Show me';$('tourdo').hidden=quiet||!tourHelp||!step.fix||step.can&&!step.can(S);$('tourdo').textContent=step?.fixt||'Do it for me';$('tourcred').hidden=!last||!!T.clear;$('tourback').disabled=!t.i;$('tourover').hidden=!!S||last;$('touridea').hidden=!ideas;$('touridea').textContent=tourIdea<0?'Give me an idea':'Another idea';$('tourclear').hidden=!last||!T.clear;$('tourx').textContent=last?'Close':'Leave tutorial'}
+function tourGo(i){doc.tour.i=i;tourTick();touch(true);$('tours').focus({preventScroll:true})}
 // Back puts the desk the way it was when that step began. Undo brings the later picture back.
 function tourBack(){const t=doc.tour,i=t.i-1,s=tourSnaps[t.id+i];if(!s){tourGo(i);return}
  push();const d=JSON.parse(s);d.tour={...t,i};d.tools=doc.tools;d.title=doc.title;if('who'in doc)d.who=doc.who;setDoc(d);$('tours').focus({preventScroll:true})}
 // Leaving keeps the desk. Undo must not bring the directions back.
 function tourLeave(){const drop=s=>{const d=JSON.parse(s);delete d.tour;return JSON.stringify(d)};hist=hist.map(drop);fut=fut.map(drop);delete doc.tour;tourTick();touch();desk.focus?.();toast('Your work is still on the desk. To see the tutorial again, open File.')}
 function startTour(k){const T=TOURS[k];for(const i in tourSnaps)delete tourSnaps[i];$('tours').textContent=T.steps[0].say;$('tour').hidden=false;document.body.classList.add('touring');
- sample(T.sample,{title:T.t,tools:T.tools&&[...T.tools],tour:{id:k,i:0,far:0}},T.make);source='tutorial='+k;lessonTools=T.tools?[...T.tools]:null}
+ sample(T.sample,{title:T.title||T.t,tools:T.tools&&[...T.tools],tour:{id:k,i:0,far:0}},T.make);source='tutorial='+k;lessonTools=T.tools?[...T.tools]:null}
 
 // ---- Show me: point at the place, and act out a drag without doing it ----
 let shown=[],showT;
@@ -201,6 +280,6 @@ function tourShow(){const T=tour(),step=T?.steps[doc.tour.i];const S=T&&readDesk
 function tourDo(){const T=tour(),S=T&&readDesk(T),step=T?.steps[doc.tour.i];if(!S||S.lost||!step)return;stopShow();step.self?step.fix(S):act(()=>step.fix(S))}
 // A new box, ready for a student's own question. Undo brings the earlier work back.
 function tourClear(){const T=tour();if(T?.make)act(()=>{doc.colls={};doc.objs=[];T.make()})}
-$('touridea').onclick=()=>{tourIdea=(tourIdea+1)%tour().ideas.length;tourTick()};$('tourclear').onclick=tourClear;
+$('touridea').onclick=()=>{const T=tour(),I=(T.steps[doc.tour.i]||T).ideas;tourIdea=(tourIdea+1)%I.length;tourTick()};$('tourclear').onclick=tourClear;
 $('tournext').onclick=()=>tourGo(doc.tour.i+1);$('tourback').onclick=tourBack;$('tourshow').onclick=tourShow;$('tourdo').onclick=tourDo;$('tourx').onclick=tourLeave;$('tourover').onclick=()=>startTour(doc.tour.id);
 addEventListener('pointerdown',e=>{if(!$('tour').contains(e.target))stopShow()},true);
