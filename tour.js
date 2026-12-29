@@ -138,6 +138,74 @@ TOURS.data={t:'Tutorial: your own data',title:'My data',tools:['stack','table','
    self:1,fixt:'Skip this step',fix:()=>{doc.tour.far=Math.max(doc.tour.far,doc.tour.i+1);tourTick()}}],
  end:'Now use the plot to look into your own question.',after:'Drag an attribute to the plot to begin. What else would you need to write down to answer it?',
  ideas:['What did you expect to see before you looked? Does the plot agree?','Is one dot far from the others? Is it a mistake, or is that thing really different?','What might change if you added ten more things?']};
+// Comparing two groups: students mark where most of each group is by eye, and only then see what a hat and an average say.
+// Two marshes in lessons/fiddler-crabs.csv. The groups are not the same size, and the mean and the median do not agree, so there is something to argue about.
+// Data: D. Johnson, 2019, Environmental Data Initiative, https://doi.org/10.6073/pasta/4c27d2e778d3325d3830a5142e3839bb
+const CRABS={'Bare Cove':[23.4,17,19.2,16.4,21.5,22,22.2,22.4,21.9,19.8,21,18.4,20.2,18,11.6,19.6,18.1,15.2,19.2,20,21.8,21.4,17.3,11.4,10.2,12.9,9.4,12.7,11.6,10.1,11.8,11.5,9,10,10.9,10.2,9.9],'Cape Cod':[17.4,19.3,18.8,14.8,18.1,19.3,17.1,17.2,18.4,18.9,15.6,18.8,16.2,16.6,15.5,19.3,14.4,19.8,16.7,13.8,16.5,16.1,15.3,16.7,16.8,10.6,15.8]};
+// For each group on the plot: how many cases, how many between its two lines, and whether a student has moved a line there.
+function marked(p,L){if(!p.div||!L?.prim)return[];const h=L.prim=='x',Q=h?L.X:L.Y,O=h?L.Y:L.X;return Array.from({length:O.n},(_,i)=>{const n=nameOf(O,i),[a,b]=dvOf(p,n),v=L.cells.filter(q=>(h?q.j:q.i)==i).flatMap(q=>q.ids.map(k=>L.c.rows[k][Q.a]));return{n,a,b,h,i,all:v.length,in:v.filter(e=>e>=a&&e<=b).length,moved:!!p.div.g[n],v}}).filter(g=>g.all)}
+const groupsOn=S=>{const p=S.plots[0],L=views[p.id].L;return marked(p,L)},twoRows=(S,p=S.plots[0])=>['x','y'].some(k=>p[k].a==S.id.Marsh&&p[k].l)&&['x','y'].some(k=>p[k].a==S.id.Width&&p[k].l==TOP);
+const sideBox=S=>{const P=views[S.plots[0].id].L.P;return onPlot(S,4,P.t+P.h/2-40,Math.max(30,P.l-4),80)};
+TOURS.compare={t:'Tutorial: compare two groups',title:'Two marshes',tools:['stack','counts','averages','hats','dividers'],needs:['Marsh','Width'],
+ make:(W,H)=>{const a=[{id:uid('a'),name:'Marsh',type:'cat'},{id:uid('a'),name:'Width',unit:'mm',type:'num'}],r=Object.entries(CRABS).flatMap(([m,v])=>v.map(w=>({[a[0].id]:m,[a[1].id]:w}))),c=newColl('Fiddler crabs',a,r);addObj({kind:'cards',coll:c.id,X:8,Y:8,w:318,h:H-16});addObj(newPlotAt(c,334,8,W-342,H-16))},
+ steps:[
+  {ask:1,say:'Each dot is a crab from one of two marshes. How could you tell which marsh has the bigger crabs?',
+   done:()=>'These are real crabs, 64 of them, measured in 2016 by D. Johnson. Width is the distance across the shell.'},
+  {say:'On the cards, drag the name “Width” to the bottom of the plot.',
+   done:S=>showing(S,S.id.Width)&&'The crabs are in groups by width, narrow to wide.',
+   near:(S,was)=>showing(S,S.id.Marsh)?'That is Marsh, which comes later. Now try Width.':S.c.act!=was.act?'That changed the color. Hold the button down while you move the name onto the plot.':'',
+   help:'Press on the name, hold, slide to the bottom of the plot, then let go.',
+   show:S=>[{ring:nameOn(S,S.id.Width),to:axisBox(S),name:'Width'}],
+   fix:S=>putAttr(S.plots[0],'x',S.id.Width)},
+  {say:'Pull any dot along the plot, a long way, until the groups turn into a number line.',
+   done:S=>numberAcross(S)&&'Now every crab sits at its own width.',
+   near:(S,was)=>!showing(S,S.id.Width)?'Width is not on the plot. Drag it to the bottom first.':S.plots.some(p=>['x','y'].some(k=>p[k].a==S.id.Width&&p[k].l!=was[k+'l']))?'The number of groups changed. Pull a dot again, farther.':'',
+   help:'Press on a dot, hold, and keep pulling. If you run out of room, let go and pull another dot.',
+   show:S=>{const r=dotBox(S,1),up=S.plots[0].y.a==S.id.Width;return[{ring:r,to:r&&{left:r.left+(up?0:290),top:r.top-(up?290:0),width:r.width,height:r.height},name:'pull'}]},
+   fix:S=>{const p=S.plots[0],k=p.y.a==S.id.Width?'y':'x';if(p[k].a!=S.id.Width)putAttr(p,k,S.id.Width);p[k].l=TOP;delete p[k].bw}},
+  {say:S=>S?.plots[0].y.a==S?.id.Width&&S?`Drag the name “Marsh” to the bottom of the plot.`:'Drag the name “Marsh” to the left side of the plot.',
+   done:S=>S.plots.some(p=>twoRows(S,p))&&'Each marsh has its own space, on the same number line.',
+   near:S=>showing(S,S.id.Marsh)&&!showing(S,S.id.Width)?'Marsh took the place of Width. Press Undo, then let go of Marsh at the other edge.':showing(S,S.id.Marsh)?'Width is not on a number line now. Pull a dot until it is.':'',
+   help:'Press on the name, hold, slide to the left edge of the plot, then let go.',
+   show:S=>[{ring:nameOn(S,S.id.Marsh),to:S.plots[0].y.a==S.id.Width?axisBox(S):sideBox(S),name:'Marsh'}],
+   fix:S=>{const p=S.plots[0],k=p.y.a==S.id.Width?'y':'x';if(p[k].a!=S.id.Width)putAttr(p,k,S.id.Width);p[k].l=TOP;delete p[k].bw;putAttr(p,k=='x'?'y':'x',S.id.Marsh);p[k].l=TOP}},
+  {say:'On the toolbar at the top, press one of the two Stack buttons.',
+   done:S=>S.plots.some(p=>p.stack)&&'Now you can see where the crabs pile up in each marsh.',
+   help:'If the dots pile up in an odd way, try the other Stack button.',
+   show:()=>showTool('stack'),
+   fix:S=>S.plots[0].stack=S.plots[0].y.a==S.id.Width?'h':'v'},
+  {say:'On the toolbar, press Dividers. It is the button above “Div.”',
+   done:S=>S.plots.some(p=>p.div)&&'Each marsh has two lines of its own, with shading between them.',
+   near:S=>twoRows(S)?'':'The dividers need Width on a number line and Marsh on the other edge.',
+   help:'Dividers mark off part of a group.',
+   show:()=>showTool('dividers'),
+   fix:S=>{const p=S.plots[0],Q=[views[p.id].L.X,views[p.id].L.Y].find(q=>q.a==S.id.Width);p.div={def:[+(Q.lo+(Q.hi-Q.lo)*.35).toFixed(1),+(Q.lo+(Q.hi-Q.lo)*.65).toFixed(1)],g:{}}}},
+  {say:'In each marsh, drag the two lines so that most of the crabs are between them.',
+   hint:'Use your eyes. There is more than one good place for the lines.',
+   done:S=>{const G=groupsOn(S);return G.length>1&&G.every(g=>g.moved&&g.in>g.all/2&&g.in<g.all)&&'Between your lines: '+G.map(g=>`${g.in} of ${g.all} in ${g.n}`).join(', ')+'.'},
+   near:S=>{const G=groupsOn(S);if(!G.length)return'The lines are gone. On the toolbar, press Dividers.';if(!G.some(g=>g.moved))return'';const few=G.find(g=>g.moved&&g.in<=g.all/2),all=G.find(g=>g.moved&&g.in==g.all),left=G.find(g=>!g.moved);
+    return few?`${few.n} has ${few.in} of its ${few.all} crabs between the lines. Most means more than half.`:all?`Every crab in ${all.n} is between the lines. Bring them in to where most of the crabs are.`:left?`Now move the lines for ${left.n}.`:''},
+   help:'Press on a small square at the end of a line, hold, and move it.',
+   show:S=>{const p=S.plots[0],L=views[p.id].L;return groupsOn(S).flatMap(g=>[g.a,g.b].map(v=>({ring:g.h?onPlot(S,L.px(v)-9,L.ct(g.i)-4,18,18):onPlot(S,L.cl(g.i)+L.cw-14,L.py(v)-9,18,18)})))},
+   fixt:'Place them for me',fix:S=>{const p=S.plots[0];for(const g of groupsOn(S)){const v=[...g.v].sort((a,b)=>a-b),n=v.length;p.div.g[g.n]=[v[Math.floor(n*.2)],v[Math.ceil(n*.9)-1]]}}},
+  {ask:1,say:'Look at your lines. What would you say now about the crabs in the two marshes?',
+   done:()=>'Compare where the shaded parts sit and how wide they are. Then look at the crabs you left out.'},
+  {say:'Now see another way to mark a group. On the toolbar, press Hats.',
+   done:S=>S.plots.some(p=>p.hat)&&'The top of each hat covers the middle half of the crabs. The brim reaches the smallest and the largest.',
+   near:S=>S.plots.some(p=>p.box)?'That is a box plot. Press the small ▾ beside Hats to choose a hat.':'',
+   help:'Your own lines will stay on the plot.',
+   show:()=>showTool('hats'),
+   fix:S=>{S.plots[0].hat='pct';S.plots[0].box=false}},
+  {say:'Under Averages on the toolbar, turn on both the mean and the median.',
+   done:S=>S.plots.some(p=>p.avg.mean&&p.avg.median)&&'Do they agree about which marsh has the bigger crabs?',
+   near:S=>{const p=S.plots.find(p=>p.avg.mean||p.avg.median);return p?`That is the ${p.avg.mean?'mean':'median'}. Now turn on the ${p.avg.mean?'median':'mean'} too.`:''},
+   help:'Point at a button to see its name. The mean is a triangle, and the median is an upside-down T.',
+   show:()=>showTool('averages'),
+   fix:S=>{S.plots[0].avg.mean=S.plots[0].avg.median=true}},
+  {ask:1,say:'How do the hats and the averages compare with the lines you drew?',
+   done:()=>'Each one keeps something about the crabs and leaves something out. What does each one leave out?'}],
+ end:'Now make your case. Which marsh has the bigger crabs, and how sure are you?',after:'Keep on the plot only what helps your case.',
+ ideas:['Press n and % under Counts. When is a percent fairer than a count?','Look at the crabs in Bare Cove again. Is there a story that an average would hide?','If someone caught 30 different crabs in each marsh, what might change?']};
 // The sampler tutorial: a coin, a run, one number kept from each run, and the pile those numbers make. It stops before saying what the pile means.
 // New windows go to set places, so that the box, the flips and the pile all stay in sight.
 const coinSpots=()=>{const W=Math.max(880,desk.clientWidth),H=Math.max(440,desk.clientHeight-16),a=340,b=Math.max(300,Math.min(360,W*.26)),x=a+b+24,t=Math.max(332,H-200);return{box:{X:8,Y:8,w:a,h:t},flips:{X:8,Y:t+16,w:a,h:H-t-8},plot:{X:a+16,Y:8,w:b,h:H},kept:{X:x,Y:8,w:W-x-8,h:174},pile:{X:x,Y:190,w:W-x-8,h:H-182}}};
