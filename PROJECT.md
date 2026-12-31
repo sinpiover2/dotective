@@ -58,9 +58,9 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 30, 2026**
-- Added a fifth student video, "Could luck make this difference?" (4:58), to the video page. Students compare two groups of chicks, shuffle the feed labels 1,000 times, and see how often luck alone makes a gap as big as the real one. It names the *randomization test* only after students have seen one, and it says that "luck could" is not "luck did."
-- Added two lesson files for it, with the sampler ready to run: the chicks from the video, and a "Your turn" with a different feed. Building the sampler from nothing takes many steps and puts windows off the screen on a small laptop. Before it went live, checked that both videos play, that every link works, that both files open and shuffle, and the layout at three screen widths, in Chrome on a computer.
-- Replaced the sound for one sentence in "How the parts fit together." The voice paused after the "D." in "Craig D. Miller." Nothing else in that video changed.
+- Added a fifth student video, "Could luck make this difference?" (4:58), to the video page. Students compare two groups of chicks, shuffle the feed labels 1,000 times, and see how often luck alone makes a gap as big as the real one. It names the *randomization test* only after students have seen one, and it says that "luck could" is not "luck did." ([#10](https://github.com/sinpiover2/dotective/pull/10))
+- Added two lesson files for it, with the sampler ready to run: the chicks from the video, and a "Your turn" with a different feed. Building the sampler from nothing takes many steps and puts windows off the screen on a small laptop. Before it went live, checked that both videos play, that every link works, that both files open and shuffle, and the layout at three screen widths, in Chrome on a computer. (#10)
+- Replaced the sound for one sentence in "How the parts fit together." The voice paused after the "D." in "Craig D. Miller." Nothing else in that video changed. (#10)
 
 **December 28, 2026**
 - Added a video for students, teachers and parents, "How the parts fit together" (4:05), to the video page, below the four student videos. It shows cards, attributes, collections, the table, plots, the key and the sampler, and says why each one matters. It uses the moons, bison, crabs and Old Faithful data and a made-up class. Checked that the video plays, and checked its links and the layout at three screen widths, in Chrome on a computer. ([#9](https://github.com/sinpiover2/dotective/pull/9))
