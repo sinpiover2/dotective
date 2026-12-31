@@ -9,7 +9,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 | Part | State |
 |---|---|
 | [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 28, 2026, in Chrome on a computer. |
-| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to both tutorials, five student videos, a video on how the parts fit together, and a tour for adults. |
+| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to both tutorials, six student videos, a video on how the parts fit together, and a tour for adults. |
 | [Basic moves tutorial](https://sinpiover2.github.io/dotective/?tutorial=moves) and [sampler tutorial](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 159 of 159 tutorial checks passed on December 28, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
 | Classroom use | Not yet tried with a class. |
 
@@ -18,7 +18,8 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - [ ] Open the app and the video page on a school Chromebook, to check that the school filter allows both.
 - [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and both tutorials.
 - [ ] Save to Google Drive from a Chromebook, then open the file again.
-- [ ] Listen to all seven videos for mispronounced words, especially "Dotective," "Iapetus," "Konold" and "casein."
+- [ ] Listen to all eight videos for mispronounced words, especially "Dotective," "Iapetus," "Konold," "casein," "Adelie" and "Gentoo."
+- [ ] Improve "Could this penguin be real?" It is posted for now, and Jeff does not think it is quite right yet.
 - [ ] Watch a few students use the basic moves tutorial without help, and note where they stop or misread a direction.
 - [ ] Try the first lesson with a class and note what students do that we did not expect.
 
@@ -58,6 +59,8 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 30, 2026**
+- Added a sixth student video, "Could this penguin be real?" (5:55, grade 8 and up), to the video page. Students judge one penguin, invent their own, and predict how many of a machine's 100 penguins will be unlike any of the real ones. Then they see why the machine needs a branch for species. It ends by saying that the machine is better but not finished, because the real Gentoos slant upward and the invented ones do not. This is a first version, posted for now. ([#11](https://github.com/sinpiover2/dotective/pull/11))
+- Added a lesson file for its "Your turn," with the penguin machine and the 274 real penguins side by side. Before it went live, checked in Chrome on a computer that the video plays, that the file opens and runs, that body mass and sex can be added by clicking, that every link works, and the layout at three screen widths. (#11)
 - Added a fifth student video, "Could luck make this difference?" (4:58), to the video page. Students compare two groups of chicks, shuffle the feed labels 1,000 times, and see how often luck alone makes a gap as big as the real one. It names the *randomization test* only after students have seen one, and it says that "luck could" is not "luck did." ([#10](https://github.com/sinpiover2/dotective/pull/10))
 - Added two lesson files for it, with the sampler ready to run: the chicks from the video, and a "Your turn" with a different feed. Building the sampler from nothing takes many steps and puts windows off the screen on a small laptop. Before it went live, checked that both videos play, that every link works, that both files open and shuffle, and the layout at three screen widths, in Chrome on a computer. (#10)
 - Replaced the sound for one sentence in "How the parts fit together." The voice paused after the "D." in "Craig D. Miller." Nothing else in that video changed. (#10)
