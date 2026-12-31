@@ -76,3 +76,4 @@ Sample data: Palmer Penguins (Horst, Hill and Gorman, 2020, CC0) and R's Old Fai
 - `lessons/bison-herd.csv`: J. Blair, Konza Prairie bison herd information, Konza Prairie LTER, Environmental Data Initiative, https://doi.org/10.6073/pasta/9c641b35695abc5889edd64c3950517f
 - `lessons/fiddler-crabs.csv`: D. Johnson, 2019, Fiddler crab body size in salt marshes from Florida to Massachusetts, Environmental Data Initiative, https://doi.org/10.6073/pasta/4c27d2e778d3325d3830a5142e3839bb
 - `lessons/chicks-linseed-soybean.json` and `lessons/chicks-linseed-casein.json`: the `chickwts` data set in R, from an experiment reported in *Biometrics*, 1948. Each file opens with a sampler ready to shuffle the feed labels.
+- `lessons/penguin-machine.json`: the 274 measured Adelie and Gentoo penguins from Palmer Penguins (Horst, Hill and Gorman, 2020, CC0), collected by Kristen Gorman and the Palmer Station, Antarctica LTER. It opens with a sampler ready to invent 100 more.
