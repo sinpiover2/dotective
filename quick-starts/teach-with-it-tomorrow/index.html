@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Gro
 .w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
 h1,h2{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px);font-weight:850}h2{font-size:28px;font-weight:800;margin-bottom:14px}
 p{margin:0;max-width:62ch;text-wrap:pretty}small{font-size:15px;color:var(--soft)}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:12px}nav b{font-size:20px;font-weight:800;margin-right:auto}nav a{color:inherit;padding-block:10px;text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline}summary{min-height:44px;display:flex;align-items:center;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px}details p{font-size:15px;color:var(--soft);max-width:80ch}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:12px}nav .home{font-size:20px;font-weight:800;margin-right:auto}nav a{color:inherit;padding-block:10px;text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline}summary{min-height:44px;display:flex;align-items:center;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px}details p{font-size:15px;color:var(--soft);max-width:80ch}
 #top{padding-block:14px clamp(24px,4vw,44px)}#top>p{font-size:19px;margin-top:10px}
 #main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 40px;margin-top:24px;align-items:center}
 video{display:block;width:100%;aspect-ratio:16/9;background:#191919;border:1px solid var(--rim);border-radius:8px}
@@ -25,7 +25,7 @@ ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:18px}li{c
 footer{border-top:1px solid var(--soft);padding-block:20px 40px;font-size:15px;color:var(--soft)}footer p{max-width:90ch}footer a{color:inherit}
 @media(max-width:820px){#main{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<div class="w"><nav aria-label="Main"><b>Dotective</b><a href="../../videos/">Videos and tutorials</a><a href="../../">Open Dotective</a></nav></div>
+<div class="w"><nav aria-label="Main"><a class="home" href="../../home/">Dotective</a><a href="../../teachers/">For teachers</a><a href="../../">Open Dotective</a></nav></div>
 <main><div id="top" class="w"><h1>Teach with it tomorrow</h1><p>A class opener with one link, two drags and one click. You don’t need to learn the tool first.</p>
 <div id="main"><video controls preload="metadata" playsinline poster="../../videos/teach-with-it-tomorrow.jpg" src="../../videos/teach-with-it-tomorrow.mp4" aria-label="Teach with it tomorrow, a captioned video for teachers, 1 minute 37 seconds"></video>
 <div id="go"><b>Old Faithful just erupted for 2 minutes. When should you be back to see the next one?</b><a class="b" href="https://sinpiover2.github.io/dotective/?sample=faithful&amp;tools=stack" target="_blank" rel="noopener">Open the activity</a><button type="button" id="copy">Copy the link</button><span id="url">https://sinpiover2.github.io/dotective/?sample=faithful&amp;tools=stack</span><small>Free, in a web browser, with no account.</small></div></div>

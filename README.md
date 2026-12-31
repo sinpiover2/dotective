@@ -6,7 +6,7 @@ A TinkerPlots-style data and chance workspace that runs in Chrome. It is plain H
 
 Open it: https://sinpiover2.github.io/dotective/
 
-Videos and tutorials for students: https://sinpiover2.github.io/dotective/videos/
+The website: [Home](https://sinpiover2.github.io/dotective/home/), [Students](https://sinpiover2.github.io/dotective/students/), [Teachers](https://sinpiover2.github.io/dotective/teachers/) and [About](https://sinpiover2.github.io/dotective/about/)
 
 Tutorials for students: [the basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves), [your own data](https://sinpiover2.github.io/dotective/?tutorial=data), [compare two groups](https://sinpiover2.github.io/dotective/?tutorial=compare) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler)
 
