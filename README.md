@@ -38,7 +38,41 @@ Try it: `?open=lessons/example-class.csv`. The built-in samples have links too: 
 ## Choose which tools students start with
 Press **More tools** (or **Tools** when all are showing), check the ones you want, then open **For teachers: student link** and copy the link. It adds `&tools=` and a list, such as `?sample=classd&tools=order,stack,counts`. The link opens the original activity, without changes made on your desk. To share a desk you have changed, save it and make a lesson link as described above. A link without a list shows every tool. A saved file keeps the tools that were showing. Students can always turn on others, so this is a starting point, not a lock.
 
-The names are `separate`, `order`, `stack`, `counts`, `label`, `key`, `averages`, `hats`, `dividers`, `reference`, `ruler`, `line`, `meter`, `cards`, `table`, `plot`, `sampler`, `slider` and `text`.
+The names are `separate`, `order`, `stack`, `counts`, `label`, `key`, `averages` (Center), `spread`, `hats` (Hat, box), `dividers`, `reference`, `ruler`, `line`, `meter`, `cards`, `table`, `plot`, `sampler`, `slider`, `text`, `summary` and `bars`.
+
+## Groups or a number line
+A number dropped on an axis starts in two groups. The switch beside that axis, **Groups | Number line**, spreads the dots along a number line in one press, and goes back to the same groups. Each axis has its own switch. In a small plot it shows only the other choice. Pulling a dot still works too. Dotective does not stack the dots by itself, because that step is the student's.
+
+## Center, Spread, and Hat and box plots
+- **Center** marks the median, the mean, the mode or the midrange.
+- **Spread** draws the range, the interquartile range (IQR), the mean absolute deviation (MAD) or the standard deviation (SD) as a bar above the dots. The heavy part of the bar is as long as the number. The MAD and SD bars start at the mean, because both describe distance from it. SD divides by one less than the number of cases.
+- **Hat, box** draws a hat plot or a box plot, with no numbers.
+
+Students can also build the MAD: choose **Ruler ▾**, measure every case from the mean, report the mean, and ignore direction. Dotective names the MAD once the number is there.
+
+In student links, `averages` still means Center and `hats` still means Hat, box, so older links work. They do not show Spread unless `spread` is added.
+
+## Guided investigations
+A guided investigation can hold a tool back until you release it. Students cannot turn a held tool on.
+
+1. Set up the desk, then choose **File > For teachers: guided investigation…**
+2. Answer one question: *What should students figure out for themselves?* Dotective then holds only the tools that would answer it. The choices are how to organize the data, which group has the bigger share, where a line belongs, what is typical or how spread out, what chance will do, or nothing.
+3. Press **Preview as a student** to try it. **Back to my desk** returns you to your own work, unchanged.
+4. Share it with **Save student activity…** (a file, for your own data) or **Copy student link** (for a built-in sample or a lesson file).
+5. In class, press **Release codes…** and put one on the projector. Students press the investigation's name at the top of their screen and type the code. The codes follow a teaching order, such as counts, then bars, then percents. Codes work without the internet, and nothing about a student is sent anywhere.
+
+**Fine-tune** lists every tool, for a teacher who wants to set them one by one: *show now*, *student can add*, or *hold for later*. You can skip it.
+
+Holding a tool covers the other ways to its answer too: menus, formulas, collected statistics, hints and spoken labels. When a tool is released, students' work stays as it was. Lines, choices and windows do not move.
+
+This guides a class. It is not security. A student who opens a saved file in a text editor, or who starts an ordinary desk, can get around it. Student links and files made before this feature work as they did.
+
+## Summary Table and segmented bars
+**Summary** makes a two-way table of counts, or of percents of each row, each column or everything. **Bars** makes one bar for each group, divided by a second attribute, on a 100% scale or a scale of counts. Each has a slot for an attribute: drag a name there, or press the slot and choose. **Use this plot's groups** fills them in from a plot.
+
+The table, the bars, the dots, the cards and the case table show the same cases. Choose a cell, a segment or a dot in one and it is chosen in all of them. A dashed outline marks the rest of the whole, and a sentence says the fraction, such as "Cracked: 6 of 8 Large shells = 75.0%". **Switch groups** changes what one whole bar stands for. **Transpose** turns the table and keeps the whole the same. Hidden cases, and cases missing one of the two values, are left out of the count, and a note says how many. Percents round half up from the exact counts.
+
+To have sentences say "shells" or "students," type the word in Options > Each case is one, on any window of that collection.
 
 ## Guided tutorials
 `?tutorial=moves` opens a short tutorial on the basic moves. `?tutorial=data` has students start with a question about things around them, then name attributes, type in cases, add a unit, check for mistakes and save. It asks for things and not facts about people. `?tutorial=compare` has students compare the crabs from two marshes. They mark where most of each group is by eye before they turn on hats, the mean and the median. `?tutorial=sampler` opens one on the sampler: students make a coin, run it, keep one number from each run and watch those numbers pile up. It ends with two questions about that distribution and an investigation of the student's own. All four are also in the File menu. Directions sit in their own row above the desk, and **Next** appears when the desk shows that the step is done, whichever way the student did it. **Show me** points to the place, and **Do it for me** does the step. A student can go back or leave at any time and keep the work.
@@ -68,7 +102,7 @@ For slow-motion plots, choose Options > Slow-motion animation on any plot. If a 
 Hide a sampler's devices, then lock it with a password, and students can run it without seeing inside. The lock stops ordinary clicking. It is not real security: someone who opens the saved file in a text editor could still read the contents. There is no way to recover a forgotten password, so keep an unlocked copy.
 
 ## Files
-`core.js` data, statistics, formulas · `plot.js` plots · `sampler.js` chance devices · `app.js` windows, toolbar, files · `tour.js` tutorials · `data.js` sample data · `sw.js` offline copy. When you change a file, raise the number in `CACHE` in `sw.js`.
+`core.js` data, statistics, formulas · `plot.js` plots · `sampler.js` chance devices · `app.js` windows, toolbar, files · `hands.js` dragging by mouse, finger or pencil · `policy.js` what an investigation holds · `teach.js` the teacher's plan, preview and codes · `compare.js` Summary Table and segmented bars · `tour.js` tutorials · `go.js` starts the app · `data.js` sample data · `sw.js` offline copy. When you change a file, raise the number in `CACHE` in `sw.js`.
 
 Sample data: Palmer Penguins (Horst, Hill and Gorman, 2020, CC0) and R's Old Faithful data. The class data are made up. The Schibsted Grotesk font has its own license, in FONT-LICENSE.txt.
 

@@ -51,7 +51,7 @@ const TOURS={moves:{t:'Tutorial: the basic moves',sample:'classd',tools:['stack'
   {say:S=>`Pull any dot ${upward(S)?'up':'to the right'}, a long way, until the groups turn into a number line.`,
    done:S=>numberAcross(S)&&'That is a number line. Every dot sits at its own number.',
    near:(S,was)=>!S.plots.some(p=>['x','y'].some(k=>isNum(S.c,p[k].a)))?'There is no number name on the plot. Drag Height to the bottom first.':S.plots.some(p=>['x','y'].some(k=>isNum(S.c,p[k].a)&&p[k].l!=was[k+'l']))?'The number of groups changed. Pull a dot again, farther.':'',
-   help:'Press on a dot, hold, and keep pulling. If you run out of room, let go and pull another dot.',
+   help:'Press on a dot, hold, and keep pulling. Out of room? Pull another dot, or press Number line by the axis.',
    show:S=>{const r=dotBox(S,1),up=upward(S);return[{ring:r,to:r&&{left:r.left+(up?0:290),top:r.top-(up?290:0),width:r.width,height:r.height},name:'pull'}]},
    fix:S=>{const p=S.plots[0],k=upward(S)?'y':'x';if(!isNum(S.c,p[k].a))putAttr(p,'x',S.id.Height);p[k].l=TOP;delete p[k].bw}},
   {say:'Start fresh. Below the plot, press Mix up, the two arrows in a circle.',
@@ -160,7 +160,7 @@ TOURS.compare={t:'Tutorial: compare two groups',title:'Two marshes',tools:['stac
   {say:'Pull any dot along the plot, a long way, until the groups turn into a number line.',
    done:S=>numberAcross(S)&&'Now every crab sits at its own width.',
    near:(S,was)=>!showing(S,S.id.Width)?'Width is not on the plot. Drag it to the bottom first.':S.plots.some(p=>['x','y'].some(k=>p[k].a==S.id.Width&&p[k].l!=was[k+'l']))?'The number of groups changed. Pull a dot again, farther.':'',
-   help:'Press on a dot, hold, and keep pulling. If you run out of room, let go and pull another dot.',
+   help:'Press on a dot, hold, and keep pulling. Out of room? Pull another dot, or press Number line by the axis.',
    show:S=>{const r=dotBox(S,1),up=S.plots[0].y.a==S.id.Width;return[{ring:r,to:r&&{left:r.left+(up?0:290),top:r.top-(up?290:0),width:r.width,height:r.height},name:'pull'}]},
    fix:S=>{const p=S.plots[0],k=p.y.a==S.id.Width?'y':'x';if(p[k].a!=S.id.Width)putAttr(p,k,S.id.Width);p[k].l=TOP;delete p[k].bw}},
   {say:S=>S?.plots[0].y.a==S?.id.Width&&S?`Drag the name “Marsh” to the bottom of the plot.`:'Drag the name “Marsh” to the left side of the plot.',
@@ -190,13 +190,13 @@ TOURS.compare={t:'Tutorial: compare two groups',title:'Two marshes',tools:['stac
    fixt:'Place them for me',fix:S=>{const p=S.plots[0];for(const g of groupsOn(S)){const v=[...g.v].sort((a,b)=>a-b),n=v.length;p.div.g[g.n]=[v[Math.floor(n*.2)],v[Math.ceil(n*.9)-1]]}}},
   {ask:1,say:'Look at your lines. What would you say now about the crabs in the two marshes?',
    done:()=>'Compare where the shaded parts sit and how wide they are. Then look at the crabs you left out.'},
-  {say:'Now see another way to mark a group. On the toolbar, press Hats.',
+  {say:'Now see another way to mark a group. On the toolbar, under Hat, box, press the hat.',
    done:S=>S.plots.some(p=>p.hat)&&'The top of each hat covers the middle half of the crabs. The brim reaches the smallest and the largest.',
-   near:S=>S.plots.some(p=>p.box)?'That is a box plot. Press the small ▾ beside Hats to choose a hat.':'',
+   near:S=>S.plots.some(p=>p.box)?'That is a box plot. Press the small ▾ beside the hat to choose a hat.':'',
    help:'Your own lines will stay on the plot.',
    show:()=>showTool('hats'),
    fix:S=>{S.plots[0].hat='pct';S.plots[0].box=false}},
-  {say:'Under Averages on the toolbar, turn on both the mean and the median.',
+  {say:'Under Center on the toolbar, turn on both the mean and the median.',
    done:S=>S.plots.some(p=>p.avg.mean&&p.avg.median)&&'Do they agree about which marsh has the bigger crabs?',
    near:S=>{const p=S.plots.find(p=>p.avg.mean||p.avg.median);return p?`That is the ${p.avg.mean?'mean':'median'}. Now turn on the ${p.avg.mean?'median':'mean'} too.`:''},
    help:'Point at a button to see its name. The mean is a triangle, and the median is an upside-down T.',
@@ -293,6 +293,8 @@ TOURS.sampler={t:'Tutorial: the sampler',clear:1,tools:['stack','counts','plot']
    done:()=>'Point to something in the plot that supports your answer. Then find out whether someone else agrees.'}],
  end:'Now investigate a chance question of your own.',after:'Clear the desk to start with a new box. Undo brings the coin back.',
  ideas:['Does the distribution change shape with 20 or 50 flips, not 10? Press Erase in the table, change Repeat, and collect again.','What if the box holds 2 heads and 1 tails? Could a friend tell from the plot?','If you guess on a true or false quiz with 10 questions, how often would you get 7 or more right?']};
+// The parts a tutorial needs. One that needs a held part is not offered, so that nobody is stuck on a step.
+const tourNeeds={sampler:['n','collect'],compare:['separate','stack','dividers','hat','mean','median','n']},tourOK=k=>(TOURS[k].tools||[]).every(toolCan)&&canAll(tourNeeds[k]||[]);
 const showTool=k=>{if(!toolsOn().has(k))setTools([...toolsOn(),k]);return[{ring:where[k]}]};
 
 // ---- reading the desk ----
@@ -324,7 +326,7 @@ function tourTick(){const T=doc.tour&&tour(),bar=$('tour'),was=bar.hidden;bar.hi
  const note=last?(tourIdea<0?T.after:ideas[tourIdea]):!S?R.lost:S.busy?step?.busy||'':tourIdea>=0?ideas[tourIdea]:fin||(ready?'You have done this step. Try it again, or go on.':step.near?.(S,tourWas)||(tourHelp?step.help:step.hint||''));
  const more=!ready&&tourHelp&&S&&!S.busy&&note!=step?.help?' '+(step?.help||''):'';
  $('tourn').textContent=last?'Your turn':step.ask?'Think it over':`Step ${T.steps.slice(0,t.i+1).filter(q=>!q.ask).length} of ${T.steps.filter(q=>!q.ask).length}`;if($('tours').textContent!=say)$('tours').textContent=say;if(tourSaid!=note+more||$('tourm').textContent!=tourSaid)$('tourm').textContent=tourSaid=note+more;
- $('tourm').classList.toggle('yes',!!S&&ready);$('tournext').hidden=!ready;const quiet=ready||last||!S||S.busy;$('tourshow').hidden=quiet;$('tourshow').textContent=tourHelp?'Show me again':'Show me';$('tourdo').hidden=quiet||!tourHelp||!step.fix||step.can&&!step.can(S);$('tourdo').textContent=step?.fixt||'Do it for me';$('tourcred').hidden=!last||!!T.clear;$('tourback').disabled=!t.i;$('tourover').hidden=!!S||last;$('touridea').hidden=!ideas;$('touridea').textContent=tourIdea<0?'Give me an idea':'Another idea';$('tourclear').hidden=!last||!T.clear;$('tourx').textContent=last?'Close':'Leave tutorial'}
+ $('tourm').classList.toggle('yes',!!S&&ready);$('tournext').hidden=!ready;const quiet=ready||last||!S||S.busy;$('tourshow').hidden=quiet||!can('showme');$('tourshow').textContent=tourHelp?'Show me again':'Show me';$('tourdo').hidden=quiet||!can('doit')||!tourHelp&&can('showme')||!step.fix||step.can&&!step.can(S);$('tourdo').textContent=step?.fixt||'Do it for me';$('tourcred').hidden=!last||!!T.clear;$('tourback').disabled=!t.i;$('tourover').hidden=!!S||last;$('touridea').hidden=!ideas;$('touridea').textContent=tourIdea<0?'Give me an idea':'Another idea';$('tourclear').hidden=!last||!T.clear;$('tourx').textContent=last?'Close':'Leave tutorial'}
 function tourGo(i){doc.tour.i=i;tourTick();touch(true);$('tours').focus({preventScroll:true})}
 // Back puts the desk the way it was when that step began. Undo brings the later picture back.
 function tourBack(){const t=doc.tour,i=t.i-1,s=tourSnaps[t.id+i];if(!s){tourGo(i);return}

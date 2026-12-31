@@ -8,16 +8,21 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 
 | Part | State |
 |---|---|
-| [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 30, 2026, in Chrome on a computer. |
+| [App](https://sinpiover2.github.io/dotective/) | Working. All 842 checks, tutorials included, passed on December 31, 2026, in Chrome on a computer. Not yet tried on an iPad or a school Chromebook. |
 | [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to all four tutorials, six student videos, a video on how the parts fit together, and a tour for adults. |
-| Tutorials: [basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves), [your own data](https://sinpiover2.github.io/dotective/?tutorial=data), [compare two groups](https://sinpiover2.github.io/dotective/?tutorial=compare) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 448 of 448 tutorial checks passed on December 30, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
+| Tutorials: [basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves), [your own data](https://sinpiover2.github.io/dotective/?tutorial=data), [compare two groups](https://sinpiover2.github.io/dotective/?tutorial=compare) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 448 of 448 tutorial checks passed on December 31, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
 | Quick Starts for teachers: [Teach with it tomorrow](https://sinpiover2.github.io/dotective/quick-starts/teach-with-it-tomorrow/) | The first one is posted. Not yet tried by a teacher. |
+| Guided investigations, Summary Table and segmented bars | Working. Not yet tried by a teacher or a class. |
 | Classroom use | Not yet tried with a class. |
 
 ## Next
 
 - [ ] Open the app and the video page on a school Chromebook, to check that the school filter allows both.
 - [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and all four tutorials.
+- [ ] On a Chromebook and an iPad, try the Groups / Number line switch, Spread, and one guided investigation with a release code.
+- [ ] Have a second teacher try the switch and Spread without an explanation, and note what they expect to happen.
+- [ ] Decide which videos to film again. Some say or show Hats and Averages, which are now Hat, box and Center.
+- [ ] Decide whether a teacher's button should release a tool to every desk at once. It needs an outside service (Firebase).
 - [ ] Save to Google Drive from a Chromebook, then open the file again.
 - [ ] Have one busy teacher who has never seen Dotective try "Teach with it tomorrow," and note where they stop.
 - [ ] Listen to all nine videos for mispronounced words, especially "Dotective," "Iapetus," "Konold," "casein," "Adelie" and "Gentoo."
@@ -35,6 +40,10 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Don't give the answer away in the question.** The coin replaced a guessed quiz, because "he guessed" already tells students it was luck.
 - **Only data that is free to share** goes in this repository.
 - **Teachers set the starting tools, students can add more.** Hiding a tool keeps the screen simple; it is not a lock. The list of tools must not cover the work.
+- **Held tools are guidance, not security.** A guided investigation holds back the tools that would answer its question, and every route to the same answer. A student who wants around it can get around it, and the README says so.
+- **One decision at a time for teachers.** Teachers choose what students should figure out for themselves, and Dotective chooses what to hold. The full list of tools stays behind Fine-tune.
+- **Dots start in two groups, and students stack them.** The switch makes a number line easy to reach. Stacking stays the student's move, because dots that are hard to count give a reason to stack. This is our judgment. We found no study that compares it with stacking by itself.
+- **Center and spread are separate, and a spread is drawn as a length.** Each measure of spread can be held back by itself, so that SD can wait until students have a reason for it.
 - **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task. The sampler tutorial also ends by asking what a fair coin usually does in 10 flips, and which results would make students doubt a coin and how confident they would be. It names *distribution* only there, once they have built one, and it does not give the answers. The tutorial on comparing two groups has students draw their own lines around most of each group before they see a hat or an average, and asks what each one leaves out.
 - **The selected window is dark, and only that one.** Every other title bar is light gray. This uses no color, because color belongs to the data.
 - **The pointer is an arrow, not a hand.** A hand covers what students are pointing at. The move, resize and crosshair pointers stay.
@@ -51,9 +60,9 @@ Use these names in tutorials and lessons.
 ## Changing things
 
 - **After any change to the app,** raise the number in `CACHE` in `sw.js`, or returning students may keep the old version.
-- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks, 448 tutorial checks, 24 checks of the Collect a statistic button, and 34 checks of selection and the pointer. The scripts are in the private project files, not in this repository.
+- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks, 448 tutorial checks, 24 checks of the Collect a statistic button, 34 checks of selection and the pointer, 91 of guided investigations, 35 of touch and dragging, 100 of the Summary Table and bars, and 49 of the axis switch and Spread. The scripts are in the private project files, not in this repository.
 - **To change or add a tutorial,** edit `tour.js`. The notes at the top explain the parts of a step. The File menu lists every tutorial in that file.
-- **To add a tool,** build it, then list it in `GROUPS` in `app.js`, so that it appears in the list of tools and its name works in student links. Add the name to the list in the README.
+- **To add a tool,** build it, then list it in `GROUPS` in `app.js`, so that it appears in the list of tools and its name works in student links. Add the name to the list in the README. If it can give away an answer, list its parts in `PARTS` in `policy.js`. A tutorial that needs a tool lists it in `tourNeeds` in `tour.js`.
 - **The video page** is `videos/index.html`. Edit it directly.
 - **To add a Quick Start,** give it a folder in `quick-starts`, put its video in `videos` (the offline copy skips that folder), and link to it under "For teachers and families" on the video page.
 - **Keep the old `data-bench` repository.** It forwards links made before the project was renamed.
@@ -63,6 +72,17 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 31, 2026**
+- Added a Groups / Number line switch beside each number axis. Before, reaching a number line took a long pull of a dot, seven presses of Separate, or a menu item that was hard to find. A number still starts in two groups, and the dots are never stacked for students. ([#14](https://github.com/sinpiover2/dotective/pull/14))
+- Replaced the Averages and Hats buttons with Center, Spread, and Hat, box. Spread shows the range, IQR, MAD and SD on the plot with their numbers. Before, SD and MAD were kinds of hat and showed no number. Files that use those hats still open and still show them. The grouping was suggested by a reviewer who likes how CODAP groups its measures. (#14)
+- The Ruler now names the mean absolute deviation once a student has built it. (#14)
+- Added guided investigations. A teacher can show a tool, let students add it, or hold it until a release code is given. The teacher answers one question, "What should students figure out for themselves?", and Dotective chooses what to hold. No accounts and no server. (#14)
+- Added a Summary Table and segmented bars (counts or 100%), linked to the dots, cards and case table. Choosing a part in one view chooses the same cases in all of them, and a sentence names the whole. (#14)
+- Bringing in data now takes the place of the opening penguins if nobody has touched them. Undo brings them back. (#14)
+- Fixed dragging. An interrupted drag now changes nothing and leaves no Undo step, a second finger can't take over a line, and a name can't be dropped on a plot hidden behind another window. (#14)
+- Added touch ways to do what needed a keyboard or a mouse: choose several dots, set an axis from a menu, and catch a line with a finger. (#14)
+- Made saving clearer. A download now says "Sent to Downloads," a damaged file leaves the open work alone, and the app says so when the browser cannot keep a backup. (#14)
+- Fixed three smaller things: sorting or deleting cases keeps the right cases chosen and hidden, the averages and hat buttons no longer stay gray after a file is opened, and the toolbar stays in one row on a screen 1,240 pixels wide or more. (#14)
+- Before #14 went live, all 842 checks passed in Chrome's engine on Linux, with touch imitated. The parts from December 30 were also tried briefly in WebKitGTK, which shares an engine with Safari but is not Safari. (#14)
 - Added the first Quick Start for teachers, "Teach with it tomorrow," on its own page, with a link from the video page. It has a 1:37 video, a link that opens the activity, five steps for class and what to listen for. Students guess when Old Faithful will erupt next, look at a graph, and guess again. The app did not change. ([#13](https://github.com/sinpiover2/dotective/pull/13))
 - Pulling a dot from the right side of a plot makes groups, not a number line, so the video and page say to start with a dot on the left. (#13)
 - Before it went live, checked in Chrome on a computer that the video plays, that every link works, that the three moves give the graph shown, and the layout at three screen widths. (#13)
