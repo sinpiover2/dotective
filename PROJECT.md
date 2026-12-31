@@ -21,7 +21,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and all four tutorials.
 - [ ] On a Chromebook and an iPad, try the Groups / Number line switch, Spread, and one guided investigation with a release code.
 - [ ] Have a second teacher try the switch and Spread without an explanation, and note what they expect to happen.
-- [ ] Decide which videos to film again. Some say or show Hats and Averages, which are now Hat, box and Center.
+- [ ] Decide whether to film any other videos again. Some still show Hats and Averages, which are now Hat, box and Center, but none gives a wrong direction.
 - [ ] Decide whether a teacher's button should release a tool to every desk at once. It needs an outside service (Firebase).
 - [ ] Save to Google Drive from a Chromebook, then open the file again.
 - [ ] Have one busy teacher who has never seen Dotective try "Teach with it tomorrow," and note where they stop.
@@ -75,6 +75,7 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 31, 2026**
+- Filmed "Is 1,000 pounds heavy?" again in the current app (1:41). The old one said to press Hats, a button that is now Hat, box. It now uses the Number line button. It also says 1,000 pounds is "close to the middle" of the herd, not "about average," because the number shown is the median.
 - Split the one long video page into Home, Students, Teachers and About, and gave each video a page of its own with its data and question. The app's address did not change, and links shared before go to the matching new page. The Teachers page adds links to five ready-made questions and a way to copy them, and explains guided investigations. The About page says which devices suit Dotective: a computer first, then a tablet held sideways. A phone suits the videos. Saving was tried on one iPad, where the file went to Downloads. Two videos and the tour carry a note about buttons renamed in #14. ([#15](https://github.com/sinpiover2/dotective/pull/15))
 - Before the new pages went live, checked in Chrome's engine on Linux that every link works, that every old link lands in the right place, that all nine videos play, and the layout at three screen widths. (#15)
 - Added a Groups / Number line switch beside each number axis. Before, reaching a number line took a long pull of a dot, seven presses of Separate, or a menu item that was hard to find. A number still starts in two groups, and the dots are never stacked for students. ([#14](https://github.com/sinpiover2/dotective/pull/14))
