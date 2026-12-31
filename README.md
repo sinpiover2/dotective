@@ -10,6 +10,8 @@ Videos and tutorials for students: https://sinpiover2.github.io/dotective/videos
 
 Tutorials for students: [the basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves), [your own data](https://sinpiover2.github.io/dotective/?tutorial=data), [compare two groups](https://sinpiover2.github.io/dotective/?tutorial=compare) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler)
 
+Quick Start for teachers: [Teach with it tomorrow](https://sinpiover2.github.io/dotective/quick-starts/teach-with-it-tomorrow/)
+
 Project status, decisions and log: [PROJECT.md](PROJECT.md)
 
 *Dot* + *detective*: every dot is a clue, and a hunch has to be backed up with evidence. Until December 2026 this project was called Data Bench. Files and lesson links made with that name still work.
