@@ -8,15 +8,15 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 
 | Part | State |
 |---|---|
-| [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 28, 2026, in Chrome on a computer. |
-| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to both tutorials, six student videos, a video on how the parts fit together, and a tour for adults. |
-| [Basic moves tutorial](https://sinpiover2.github.io/dotective/?tutorial=moves) and [sampler tutorial](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 159 of 159 tutorial checks passed on December 28, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
+| [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 30, 2026, in Chrome on a computer. |
+| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to all four tutorials, six student videos, a video on how the parts fit together, and a tour for adults. |
+| Tutorials: [basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves), [your own data](https://sinpiover2.github.io/dotective/?tutorial=data), [compare two groups](https://sinpiover2.github.io/dotective/?tutorial=compare) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 448 of 448 tutorial checks passed on December 30, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
 | Classroom use | Not yet tried with a class. |
 
 ## Next
 
 - [ ] Open the app and the video page on a school Chromebook, to check that the school filter allows both.
-- [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and both tutorials.
+- [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and all four tutorials.
 - [ ] Save to Google Drive from a Chromebook, then open the file again.
 - [ ] Listen to all eight videos for mispronounced words, especially "Dotective," "Iapetus," "Konold," "casein," "Adelie" and "Gentoo."
 - [ ] Improve "Could this penguin be real?" It is posted for now, and Jeff does not think it is quite right yet.
@@ -33,9 +33,10 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **Don't give the answer away in the question.** The coin replaced a guessed quiz, because "he guessed" already tells students it was luck.
 - **Only data that is free to share** goes in this repository.
 - **Teachers set the starting tools, students can add more.** Hiding a tool keeps the screen simple; it is not a lock. The list of tools must not cover the work.
-- **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task. The sampler tutorial also ends by asking what a fair coin usually does in 10 flips, and which results would make students doubt a coin and how confident they would be. It names *distribution* only there, once they have built one, and it does not give the answers.
+- **Tutorials teach the tool's moves, not what the data say.** A step is done when the desk shows it, whichever way the student did it. Each tutorial ends with an open task. The sampler tutorial also ends by asking what a fair coin usually does in 10 flips, and which results would make students doubt a coin and how confident they would be. It names *distribution* only there, once they have built one, and it does not give the answers. The tutorial on comparing two groups has students draw their own lines around most of each group before they see a hat or an average, and asks what each one leaves out.
 - **The selected window is dark, and only that one.** Every other title bar is light gray. This uses no color, because color belongs to the data.
 - **The pointer is an arrow, not a hand.** A hand covers what students are pointing at. The move, resize and crosshair pointers stay.
+- **Data entry is about things, not people.** The tutorial on entering data asks for things such as pencils or leaves, so that nobody types in facts about a classmate. Its example data are labeled as made up.
 - **No accounts, no student information.** Students save their own files where they choose.
 
 ## Names for the parts of the screen
@@ -48,7 +49,7 @@ Use these names in tutorials and lessons.
 ## Changing things
 
 - **After any change to the app,** raise the number in `CACHE` in `sw.js`, or returning students may keep the old version.
-- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks, 159 tutorial checks, 24 checks of the Collect a statistic button, and 34 checks of selection and the pointer. The scripts are in the private project files, not in this repository.
+- **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks, 448 tutorial checks, 24 checks of the Collect a statistic button, and 34 checks of selection and the pointer. The scripts are in the private project files, not in this repository.
 - **To change or add a tutorial,** edit `tour.js`. The notes at the top explain the parts of a step. The File menu lists every tutorial in that file.
 - **To add a tool,** build it, then list it in `GROUPS` in `app.js`, so that it appears in the list of tools and its name works in student links. Add the name to the list in the README.
 - **The video page** is `videos/index.html`. Edit it directly.
@@ -59,6 +60,11 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 30, 2026**
+- Added two tutorials, "Your own data" (`?tutorial=data`, nine steps) and "Compare two groups" (`?tutorial=compare`, eight steps). Both are in the File menu and on the video page. The wording, steps and examples are our own, and each ends with a button that thanks TinkerPlots and names its makers. ([#12](https://github.com/sinpiover2/dotective/pull/12))
+- "Compare two groups" uses crabs from Bare Cove and Cape Cod because the mean and the median disagree about which marsh has the bigger ones, so students have something to argue about. It may be hard for students who have not met both averages. (#12)
+- Fixed typing in a table. Clicking another cell while typing now takes one click, not two, and an empty case no longer stays behind after Enter or Tab. On the cards, Enter now goes to the next value. (#12)
+- Moving through a tutorial no longer marks a saved file as unsaved. (#12)
+- Before #12 went live, all 34 app checks, 27 saving checks, 448 tutorial checks, 24 checks of the Collect button and 34 checks of selection passed, in Chrome on a computer.
 - Added a sixth student video, "Could this penguin be real?" (5:55, grade 8 and up), to the video page. Students judge one penguin, invent their own, and predict how many of a machine's 100 penguins will be unlike any of the real ones. Then they see why the machine needs a branch for species. It ends by saying that the machine is better but not finished, because the real Gentoos slant upward and the invented ones do not. This is a first version, posted for now. ([#11](https://github.com/sinpiover2/dotective/pull/11))
 - Added a lesson file for its "Your turn," with the penguin machine and the 274 real penguins side by side. Before it went live, checked in Chrome on a computer that the video plays, that the file opens and runs, that body mass and sex can be added by clicking, that every link works, and the layout at three screen widths. (#11)
 - Added a fifth student video, "Could luck make this difference?" (4:58), to the video page. Students compare two groups of chicks, shuffle the feed labels 1,000 times, and see how often luck alone makes a gap as big as the real one. It names the *randomization test* only after students have seen one, and it says that "luck could" is not "luck did." ([#10](https://github.com/sinpiover2/dotective/pull/10))

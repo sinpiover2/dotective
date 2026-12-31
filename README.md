@@ -8,7 +8,7 @@ Open it: https://sinpiover2.github.io/dotective/
 
 Videos and tutorials for students: https://sinpiover2.github.io/dotective/videos/
 
-Tutorials for students: [the basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler)
+Tutorials for students: [the basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves), [your own data](https://sinpiover2.github.io/dotective/?tutorial=data), [compare two groups](https://sinpiover2.github.io/dotective/?tutorial=compare) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler)
 
 Project status, decisions and log: [PROJECT.md](PROJECT.md)
 
@@ -39,7 +39,7 @@ Press **More tools** (or **Tools** when all are showing), check the ones you wan
 The names are `separate`, `order`, `stack`, `counts`, `label`, `key`, `averages`, `hats`, `dividers`, `reference`, `ruler`, `line`, `meter`, `cards`, `table`, `plot`, `sampler`, `slider` and `text`.
 
 ## Guided tutorials
-`?tutorial=moves` opens a short tutorial on the basic moves. `?tutorial=sampler` opens one on the sampler: students make a coin, run it, keep one number from each run and watch those numbers pile up. It ends with two questions about that distribution and an investigation of the student's own. Both are also in the File menu. Directions sit in their own row above the desk, and **Next** appears when the desk shows that the step is done, whichever way the student did it. **Show me** points to the place, and **Do it for me** does the step. A student can go back or leave at any time and keep the work.
+`?tutorial=moves` opens a short tutorial on the basic moves. `?tutorial=data` has students start with a question about things around them, then name attributes, type in cases, add a unit, check for mistakes and save. It asks for things and not facts about people. `?tutorial=compare` has students compare the crabs from two marshes. They mark where most of each group is by eye before they turn on hats, the mean and the median. `?tutorial=sampler` opens one on the sampler: students make a coin, run it, keep one number from each run and watch those numbers pile up. It ends with two questions about that distribution and an investigation of the student's own. All four are also in the File menu. Directions sit in their own row above the desk, and **Next** appears when the desk shows that the step is done, whichever way the student did it. **Show me** points to the place, and **Do it for me** does the step. A student can go back or leave at any time and keep the work.
 
 A tutorial can see that a dot moved. It cannot see what a student understood, so the tutorials teach the tool's moves. Questions about what the data say are left for students to think over or discuss, and the tutorials do not give answers to them. The steps are in `tour.js`.
 
@@ -74,6 +74,6 @@ Sample data: Palmer Penguins (Horst, Hill and Gorman, 2020, CC0) and R's Old Fai
 
 - `lessons/twenty-moons.csv`: NASA/JPL Solar System Dynamics, https://ssd.jpl.nasa.gov/sats/phys_par/
 - `lessons/bison-herd.csv`: J. Blair, Konza Prairie bison herd information, Konza Prairie LTER, Environmental Data Initiative, https://doi.org/10.6073/pasta/9c641b35695abc5889edd64c3950517f
-- `lessons/fiddler-crabs.csv`: D. Johnson, 2019, Fiddler crab body size in salt marshes from Florida to Massachusetts, Environmental Data Initiative, https://doi.org/10.6073/pasta/4c27d2e778d3325d3830a5142e3839bb
+- `lessons/fiddler-crabs.csv`, and two of its marshes in the tutorial on comparing groups: D. Johnson, 2019, Fiddler crab body size in salt marshes from Florida to Massachusetts, Environmental Data Initiative, https://doi.org/10.6073/pasta/4c27d2e778d3325d3830a5142e3839bb
 - `lessons/chicks-linseed-soybean.json` and `lessons/chicks-linseed-casein.json`: the `chickwts` data set in R, from an experiment reported in *Biometrics*, 1948. Each file opens with a sampler ready to shuffle the feed labels.
 - `lessons/penguin-machine.json`: the 274 measured Adelie and Gentoo penguins from Palmer Penguins (Horst, Hill and Gorman, 2020, CC0), collected by Kristen Gorman and the Palmer Station, Antarctica LTER. It opens with a sampler ready to invent 100 more.
