@@ -2,14 +2,14 @@
 
 Where the project stands, why it is the way it is, and what comes next. The [README](README.md) explains how to use and host the app.
 
-*Last updated December 28, 2026*
+*Last updated December 30, 2026*
 
 ## Status
 
 | Part | State |
 |---|---|
 | [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 28, 2026, in Chrome on a computer. |
-| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to both tutorials, four student videos, a video on how the parts fit together, and a tour for adults. |
+| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to both tutorials, five student videos, a video on how the parts fit together, and a tour for adults. |
 | [Basic moves tutorial](https://sinpiover2.github.io/dotective/?tutorial=moves) and [sampler tutorial](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 159 of 159 tutorial checks passed on December 28, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
 | Classroom use | Not yet tried with a class. |
 
@@ -18,7 +18,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - [ ] Open the app and the video page on a school Chromebook, to check that the school filter allows both.
 - [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and both tutorials.
 - [ ] Save to Google Drive from a Chromebook, then open the file again.
-- [ ] Listen to all six videos for mispronounced words, especially "Dotective," "Iapetus" and "Konold."
+- [ ] Listen to all seven videos for mispronounced words, especially "Dotective," "Iapetus," "Konold" and "casein."
 - [ ] Watch a few students use the basic moves tutorial without help, and note where they stop or misread a direction.
 - [ ] Try the first lesson with a class and note what students do that we did not expect.
 
@@ -56,6 +56,11 @@ Use these names in tutorials and lessons.
 ## Log
 
 Dates are Pacific time.
+
+**December 30, 2026**
+- Added a fifth student video, "Could luck make this difference?" (4:58), to the video page. Students compare two groups of chicks, shuffle the feed labels 1,000 times, and see how often luck alone makes a gap as big as the real one. It names the *randomization test* only after students have seen one, and it says that "luck could" is not "luck did." ([#10](https://github.com/sinpiover2/dotective/pull/10))
+- Added two lesson files for it, with the sampler ready to run: the chicks from the video, and a "Your turn" with a different feed. Building the sampler from nothing takes many steps and puts windows off the screen on a small laptop. Before it went live, checked that both videos play, that every link works, that both files open and shuffle, and the layout at three screen widths, in Chrome on a computer. (#10)
+- Replaced the sound for one sentence in "How the parts fit together." The voice paused after the "D." in "Craig D. Miller." Nothing else in that video changed. (#10)
 
 **December 28, 2026**
 - Added a video for students, teachers and parents, "How the parts fit together" (4:05), to the video page, below the four student videos. It shows cards, attributes, collections, the table, plots, the key and the sampler, and says why each one matters. It uses the moons, bison, crabs and Old Faithful data and a made-up class. Checked that the video plays, and checked its links and the layout at three screen widths, in Chrome on a computer. ([#9](https://github.com/sinpiover2/dotective/pull/9))
