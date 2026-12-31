@@ -9,7 +9,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 | Part | State |
 |---|---|
 | [App](https://sinpiover2.github.io/dotective/) | Working. All 842 checks, tutorials included, passed on December 31, 2026, in Chrome on a computer. Not yet tried on an iPad or a school Chromebook. |
-| [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to all four tutorials, six student videos, a video on how the parts fit together, and a tour for adults. |
+| Website: [Home](https://sinpiover2.github.io/dotective/home/), [Students](https://sinpiover2.github.io/dotective/students/), [Teachers](https://sinpiover2.github.io/dotective/teachers/) and [About](https://sinpiover2.github.io/dotective/about/), with a page for each video | Working. Every link shared before still works. Not yet tried on a Chromebook. |
 | Tutorials: [basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves), [your own data](https://sinpiover2.github.io/dotective/?tutorial=data), [compare two groups](https://sinpiover2.github.io/dotective/?tutorial=compare) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 448 of 448 tutorial checks passed on December 31, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
 | Quick Starts for teachers: [Teach with it tomorrow](https://sinpiover2.github.io/dotective/quick-starts/teach-with-it-tomorrow/) | The first one is posted. Not yet tried by a teacher. |
 | Guided investigations, Summary Table and segmented bars | Working. Not yet tried by a teacher or a class. |
@@ -17,7 +17,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 
 ## Next
 
-- [ ] Open the app and the video page on a school Chromebook, to check that the school filter allows both.
+- [ ] Open the app, the website and one video on a school Chromebook, to check that the school filter allows all three.
 - [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and all four tutorials.
 - [ ] On a Chromebook and an iPad, try the Groups / Number line switch, Spread, and one guided investigation with a release code.
 - [ ] Have a second teacher try the switch and Spread without an explanation, and note what they expect to happen.
@@ -48,6 +48,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - **The selected window is dark, and only that one.** Every other title bar is light gray. This uses no color, because color belongs to the data.
 - **The pointer is an arrow, not a hand.** A hand covers what students are pointing at. The move, resize and crosshair pointers stay.
 - **Data entry is about things, not people.** The tutorial on entering data asks for things such as pencils or leaves, so that nobody types in facts about a classmate. Its example data are labeled as made up.
+- **Four main pages, sorted by who is visiting.** Teachers should not have to scroll past what is meant for students. Each video has its own page, so that a teacher can send one without the rest.
 - **No accounts, no student information.** Students save their own files where they choose.
 
 ## Names for the parts of the screen
@@ -63,8 +64,10 @@ Use these names in tutorials and lessons.
 - **Run the checks before a change goes live.** There are 34 app checks, 27 saving checks, 448 tutorial checks, 24 checks of the Collect a statistic button, 34 checks of selection and the pointer, 91 of guided investigations, 35 of touch and dragging, 100 of the Summary Table and bars, and 49 of the axis switch and Spread. The scripts are in the private project files, not in this repository.
 - **To change or add a tutorial,** edit `tour.js`. The notes at the top explain the parts of a step. The File menu lists every tutorial in that file.
 - **To add a tool,** build it, then list it in `GROUPS` in `app.js`, so that it appears in the list of tools and its name works in student links. Add the name to the list in the README. If it can give away an answer, list its parts in `PARTS` in `policy.js`. A tutorial that needs a tool lists it in `tourNeeds` in `tour.js`.
-- **The video page** is `videos/index.html`. Edit it directly.
-- **To add a Quick Start,** give it a folder in `quick-starts`, put its video in `videos` (the offline copy skips that folder), and link to it under "For teachers and families" on the video page.
+- **The website** is `home`, `students`, `teachers` and `about`, each with one `index.html` to edit directly. They share `site.css`. The app keeps the main address, and its styles are in `style.css`. The menu is repeated on each page, so change it on all of them.
+- **To add a video,** put the `.mp4` and a `.jpg` of the same name in `videos`, copy another video's folder there, change its words, and add a card to `students/index.html`. New data need a line on the About page.
+- **To add a Quick Start,** give it a folder in `quick-starts`, put its video in `videos` (the offline copy skips that folder), and link to it at the top of the Teachers page.
+- **Keep `videos/index.html`.** It sends links shared before the site was split, such as `videos/#video-5`, to their new pages.
 - **Keep the old `data-bench` repository.** It forwards links made before the project was renamed.
 
 ## Log
@@ -72,6 +75,8 @@ Use these names in tutorials and lessons.
 Dates are Pacific time.
 
 **December 31, 2026**
+- Split the one long video page into Home, Students, Teachers and About, and gave each video a page of its own with its data and question. The app's address did not change, and links shared before go to the matching new page. The Teachers page adds links to five ready-made questions and a way to copy them, and explains guided investigations. The About page says which devices suit Dotective: a computer first, then a tablet held sideways. A phone suits the videos. Saving was tried on one iPad, where the file went to Downloads. Two videos and the tour carry a note about buttons renamed in #14. ([#15](https://github.com/sinpiover2/dotective/pull/15))
+- Before the new pages went live, checked in Chrome's engine on Linux that every link works, that every old link lands in the right place, that all nine videos play, and the layout at three screen widths. (#15)
 - Added a Groups / Number line switch beside each number axis. Before, reaching a number line took a long pull of a dot, seven presses of Separate, or a menu item that was hard to find. A number still starts in two groups, and the dots are never stacked for students. ([#14](https://github.com/sinpiover2/dotective/pull/14))
 - Replaced the Averages and Hats buttons with Center, Spread, and Hat, box. Spread shows the range, IQR, MAD and SD on the plot with their numbers. Before, SD and MAD were kinds of hat and showed no number. Files that use those hats still open and still show them. The grouping was suggested by a reviewer who likes how CODAP groups its measures. (#14)
 - The Ruler now names the mean absolute deviation once a student has built it. (#14)
