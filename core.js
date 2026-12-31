@@ -72,6 +72,7 @@ function compile(src,c,self){
  const pow=()=>{const a=atom();return eat('^')?num(a,neg(),(x,y)=>x**y):a};
  const atom=()=>{const t=T[p++];if(!t)throw Error('the formula stops too soon');if(t.t=='n'||t.t=='s')return()=>t.v;if(t.t=='v')return t.f;if(t.v=='('){const f=or();need(')');return f}if(t.v=='|'){const f=add();need('|');return num(f,()=>0,a=>Math.abs(a))}
   if(t.t=='w'){if(t.v=='case'||t.v=='caseindex')return(r,k)=>k+1;if(t.v=='pi'||t.v=='π')return()=>Math.PI;if(!eat('('))throw Error(`there is no attribute called “${t.raw}”`);const a=[];if(!at(')'))do a.push(or());while(eat(','));need(')');
+   if(!fnOK(t.v))throw Error(`“${t.raw}” is held for later in this investigation`);
    const sd=p*7+(c.runs||1),R=c.rows,nums=f=>R.map((r,k)=>f(r,k));let m0;
    if(t.v=='random'){if(a.length==2)return(r,k)=>+a[0](r,k)+rnd(k,sd)*(a[1](r,k)-a[0](r,k));return(r,k)=>rnd(k,sd)}if(t.v=='randominteger')return(r,k)=>a[0](r,k)+Math.floor(rnd(k,sd)*(a[1](r,k)-a[0](r,k)+1));if(t.v=='randompick')return(r,k)=>a[Math.floor(rnd(k,sd)*a.length)](r,k);if(t.v=='randomnormal')return(r,k)=>+(a[0]?a[0](r,k):0)+(a[1]?a[1](r,k):1)*Math.sqrt(-2*Math.log(1-rnd(k,sd)))*Math.cos(2*Math.PI*rnd(k,sd+99));
    if(t.v=='prev')return(r,k)=>k?a[0](R[k-1],k-1):a[1]?a[1](r,k):0;if(t.v=='next')return(r,k)=>k<R.length-1?a[0](R[k+1],k+1):a[1]?a[1](r,k):0;if(t.v=='first')return()=>R.length?a[0](R[0],0):null;if(t.v=='last')return()=>R.length?a[0](R.at(-1),R.length-1):null;
@@ -89,7 +90,7 @@ function recalc(){for(const c of Object.values(doc.colls)){const F=c.attrs.filte
 
 // ---- a statistic that can be measured again and again (for the history) ----
 const test=(r,w)=>{const v=r[w.a];if(!ok(v))return false;return w.eq!==undefined?String(v)==w.eq:w.in?w.in.includes(String(v)):w.not?!w.not.includes(String(v)):w.lo!==undefined?v>=w.lo&&(w.inc?v<=w.hi:v<w.hi):w.lt!==undefined?v<w.lt:w.gt!==undefined?v>w.gt:true};
-function measure(c,q){const f=w=>c.rows.filter(r=>w.every(t=>test(r,t))),v=w=>f(w).map(r=>r[q.a]);
+function measure(c,q){if(!canAll(statParts(q)))return null;const f=w=>c.rows.filter(r=>w.every(t=>test(r,t))),v=w=>f(w).map(r=>r[q.a]);
  if(q.fn=='n')return f(q.w).length;if(q.fn=='pct'){const d=f(q.d).length;return d?100*f(q.w).length/d:null}
  if(q.fn=='diff'){const a=v(q.w),b=v(q.d);const f=S[q.m||'mean'];return a.length&&b.length?f(b)-f(a):null}if(q.fn=='slope'||q.fn=='r'){const p=c.rows.filter(r=>ok(r[q.a])&&ok(r[q.b])).map(r=>[r[q.a],r[q.b]]);return p.length>1?S.fit(p)[q.fn=='r'?'r':'m']:null}
  const x=v(q.w);return x.length?S[q.fn](x):null}
