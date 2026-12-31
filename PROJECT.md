@@ -2,7 +2,7 @@
 
 Where the project stands, why it is the way it is, and what comes next. The [README](README.md) explains how to use and host the app.
 
-*Last updated December 30, 2026*
+*Last updated December 31, 2026*
 
 ## Status
 
@@ -11,6 +11,7 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 | [App](https://sinpiover2.github.io/dotective/) | Working. 34 of 34 app checks and 27 of 27 saving checks passed on December 30, 2026, in Chrome on a computer. |
 | [Video page](https://sinpiover2.github.io/dotective/videos/) | Working. Links to all four tutorials, six student videos, a video on how the parts fit together, and a tour for adults. |
 | Tutorials: [basic moves](https://sinpiover2.github.io/dotective/?tutorial=moves), [your own data](https://sinpiover2.github.io/dotective/?tutorial=data), [compare two groups](https://sinpiover2.github.io/dotective/?tutorial=compare) and [the sampler](https://sinpiover2.github.io/dotective/?tutorial=sampler) | Working. 448 of 448 tutorial checks passed on December 30, 2026, in Chrome on a computer. Not yet tried on a Chromebook. |
+| Quick Starts for teachers: [Teach with it tomorrow](https://sinpiover2.github.io/dotective/quick-starts/teach-with-it-tomorrow/) | The first one is posted. Not yet tried by a teacher. |
 | Classroom use | Not yet tried with a class. |
 
 ## Next
@@ -18,7 +19,8 @@ Where the project stands, why it is the way it is, and what comes next. The [REA
 - [ ] Open the app and the video page on a school Chromebook, to check that the school filter allows both.
 - [ ] On the same Chromebook, try Full screen, a student link with chosen tools, and all four tutorials.
 - [ ] Save to Google Drive from a Chromebook, then open the file again.
-- [ ] Listen to all eight videos for mispronounced words, especially "Dotective," "Iapetus," "Konold," "casein," "Adelie" and "Gentoo."
+- [ ] Have one busy teacher who has never seen Dotective try "Teach with it tomorrow," and note where they stop.
+- [ ] Listen to all nine videos for mispronounced words, especially "Dotective," "Iapetus," "Konold," "casein," "Adelie" and "Gentoo."
 - [ ] Improve "Could this penguin be real?" It is posted for now, and Jeff does not think it is quite right yet.
 - [ ] Watch a few students use the basic moves tutorial without help, and note where they stop or misread a direction.
 - [ ] Try the first lesson with a class and note what students do that we did not expect.
@@ -53,11 +55,17 @@ Use these names in tutorials and lessons.
 - **To change or add a tutorial,** edit `tour.js`. The notes at the top explain the parts of a step. The File menu lists every tutorial in that file.
 - **To add a tool,** build it, then list it in `GROUPS` in `app.js`, so that it appears in the list of tools and its name works in student links. Add the name to the list in the README.
 - **The video page** is `videos/index.html`. Edit it directly.
+- **To add a Quick Start,** give it a folder in `quick-starts`, put its video in `videos` (the offline copy skips that folder), and link to it under "For teachers and families" on the video page.
 - **Keep the old `data-bench` repository.** It forwards links made before the project was renamed.
 
 ## Log
 
 Dates are Pacific time.
+
+**December 31, 2026**
+- Added the first Quick Start for teachers, "Teach with it tomorrow," on its own page, with a link from the video page. It has a 1:37 video, a link that opens the activity, five steps for class and what to listen for. Students guess when Old Faithful will erupt next, look at a graph, and guess again. The app did not change. ([#13](https://github.com/sinpiover2/dotective/pull/13))
+- Pulling a dot from the right side of a plot makes groups, not a number line, so the video and page say to start with a dot on the left. (#13)
+- Before it went live, checked in Chrome on a computer that the video plays, that every link works, that the three moves give the graph shown, and the layout at three screen widths. (#13)
 
 **December 30, 2026**
 - Added two tutorials, "Your own data" (`?tutorial=data`, nine steps) and "Compare two groups" (`?tutorial=compare`, eight steps). Both are in the File menu and on the video page. The wording, steps and examples are our own, and each ends with a button that thanks TinkerPlots and names its makers. ([#12](https://github.com/sinpiover2/dotective/pull/12))
